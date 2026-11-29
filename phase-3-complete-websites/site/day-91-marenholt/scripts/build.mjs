@@ -1,4 +1,4 @@
-import {cpSync, copyFileSync, mkdirSync} from 'node:fs';
+import {cpSync, copyFileSync, existsSync, mkdirSync, readdirSync, unlinkSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {dirname, join} from 'node:path';
@@ -16,8 +16,14 @@ execFileSync(process.execPath, [join(projectDir, 'node_modules', 'vite', 'bin', 
   stdio: 'inherit',
 });
 
-mkdirSync(join(projectDir, 'assets'), {recursive: true});
-cpSync(join(distDir, 'assets'), join(projectDir, 'assets'), {recursive: true});
+const deployAssets=join(projectDir, 'assets');
+mkdirSync(deployAssets, {recursive: true});
+if(existsSync(deployAssets)){
+  for(const file of readdirSync(deployAssets)){
+    if(/^index-.*\.(?:js|css)$/.test(file))unlinkSync(join(deployAssets,file));
+  }
+}
+cpSync(join(distDir, 'assets'), deployAssets, {recursive: true});
 copyFileSync(join(distDir, 'index.html'), publicIndex);
 
 console.log('GitHub Pages files written to index.html and assets/.');

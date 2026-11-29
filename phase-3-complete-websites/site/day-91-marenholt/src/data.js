@@ -16,6 +16,24 @@ export const projects=[
   {slug:'casa-bianca',title:'Casa Bianca',type:'Spatial',year:'2022',image:asset('f9b070be45946963'),gallery:[asset('f9b070be45946963'),asset('af7fca1a85303c06')],tagline:'A white coastal apartment organised by light, storage and a few permanent objects.',brief:'Open a compact holiday home without erasing its thick walls and small rooms.',idea:'New joinery follows the existing masonry and gathers daily objects into quiet edges.',result:'A calm 68-square-metre interior completed with local craftspeople.',client:'Private',role:'Creative direction',materials:'Lime plaster, oak, stone',size:'68 m²',made:'Ericeira, Portugal'}
 ];
 
+export const museumArtworks=[
+  {title:'Red Study I',note:'Pigment and lacquer, 2026',image:asset('2402152158f45df1'),ratio:1.35,frame:'#3a2418'},
+  {title:'Quiet Structure',note:'Architectural photograph, 2025',image:asset('379fb959fdde7bd0'),ratio:.78,frame:'#171717'},
+  {title:'Cobalt Tide',note:'Mouth-blown glass study, 2025',image:asset('991e3bf0f9275404'),ratio:.82,frame:'#5d472d'},
+  {title:'Silver Morning',note:'Editorial still life, 2025',image:asset('27c128352a9694dd'),ratio:1.22,frame:'#b69d72'},
+  {title:'Blue Loop',note:'Resin and shadow, 2024',image:asset('28c5e0928f4933ce'),ratio:1.28,frame:'#171717'},
+  {title:'Terracotta Light',note:'Aluminium prototype, 2024',image:asset('d3708079cc92413c'),ratio:.88,frame:'#4c2f20'},
+  {title:'Folded Glass',note:'Recycled glass composition, 2024',image:asset('09d675c83a059676'),ratio:1.15,frame:'#cab58c'},
+  {title:'Soft Geometry',note:'Plaster model, 2023',image:asset('dbbefec29f52fb71'),ratio:.8,frame:'#171717'},
+  {title:'The Useful Curve',note:'Object portrait, 2023',image:asset('c99c286990d01d0f'),ratio:1.4,frame:'#594129'},
+  {title:'Domestic Horizon',note:'Interior photograph, 2023',image:asset('fd0dc89ee8e00775'),ratio:1.32,frame:'#171717'},
+  {title:'Street Colour 04',note:'Lisbon colour archive, 2023',image:asset('5f359bec198ec35e'),ratio:1.18,frame:'#9b6c35'},
+  {title:'Hand and Handle',note:'Process photograph, 2022',image:asset('3502b3555dee2219'),ratio:.76,frame:'#3b3025'},
+  {title:'Casa, West Light',note:'Spatial study, 2022',image:asset('f9b070be45946963'),ratio:1.48,frame:'#171717'},
+  {title:'Matter / Balance',note:'Mixed-media composition, 2022',image:asset('ac13b4f836c560fd'),ratio:.9,frame:'#755433'},
+  {title:'Field Notes',note:'Studio archive, 2021–26',image:asset('adf1fde93275dbcb'),ratio:1.3,frame:'#171717'}
+];
+
 export const journals=[
   {slug:'designing-with-shadow',title:'Designing with shadow',date:'October 2026',dek:'Why I judge a form at five in the afternoon, never at noon.',image:asset('d3708079cc92413c'),body:["A shape tells the truth when the light is low. At noon every surface looks acceptable. Late in the day, each small mistake throws a long shadow.","So the models in the studio sit on a west-facing shelf. If a curve still feels right at five o’clock, it stays."]},
   {slug:'colour-from-the-street',title:'Colour from the street',date:'August 2026',dek:"The best palettes are already painted on somebody's wall.",image:asset('5f359bec198ec35e'),body:["Colour rarely arrives from a catalogue. It is found on shutters, delivery crates, faded signs and the walls people repaint by hand.","I photograph those accidents, then reduce them to two or three tones that can live together on an object."]},
