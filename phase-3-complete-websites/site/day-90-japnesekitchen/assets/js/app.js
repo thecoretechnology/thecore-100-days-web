@@ -9,9 +9,9 @@ const nav = () => `
     <a class="brand" href="${BASE}" aria-label="Matsuri Japanese Kitchen home"><img src="${logo}" alt="Matsuri Japanese Kitchen"></a>
     <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button>
     <nav class="main-nav" aria-label="Primary navigation">
-      <a href="${BASE}#full-menu">Menu</a>
-      <a href="${BASE}#our-story">Our Story</a>
-      <a href="${BASE}#reservations">Reservations</a>
+      <a href="${BASE}menu/">Menu</a>
+      <a href="${BASE}our-story/">Our Story</a>
+      <a href="${BASE}reservations/">Reservations</a>
       <a class="nav-contact" href="${BASE}contact/">Contact</a>
     </nav>
   </header>`;
@@ -20,14 +20,14 @@ const footer = () => `
   <footer class="site-footer">
     <div class="footer-grid">
       <div class="footer-brand"><img src="${logo}" alt="Matsuri Japanese Kitchen"><p>Modern Japanese cuisine.<br>Made for good company.</p></div>
-      <div><p class="eyebrow">Explore</p><a href="${BASE}#full-menu">Our Menu</a><a href="${BASE}#our-story">Our Story</a><a href="${BASE}#experiences">Experiences</a><a href="${BASE}#guest-stories">Guest Stories</a><a href="${BASE}#reservations">Reservations</a><a href="${BASE}contact/">Contact</a></div>
+      <div><p class="eyebrow">Explore</p><a href="${BASE}menu/">Our Menu</a><a href="${BASE}our-story/">Our Story</a><a href="${BASE}#experiences">Experiences</a><a href="${BASE}#guest-stories">Guest Stories</a><a href="${BASE}reservations/">Reservations</a><a href="${BASE}contact/">Contact</a></div>
       <div><p class="eyebrow">Find Us</p><p>18 Lantern Lane<br>San Francisco, CA 94103</p><a href="tel:+14155550148">(415) 555-0148</a><a href="mailto:hello@matsuri.example">hello@matsuri.example</a></div>
       <div><p class="eyebrow">Opening Hours</p><dl class="hours"><dt>Tue–Thu</dt><dd>5–10 pm</dd><dt>Fri–Sat</dt><dd>5–11 pm</dd><dt>Sunday</dt><dd>5–9 pm</dd><dt>Monday</dt><dd>Closed</dd></dl></div>
     </div>
     <div class="footer-bottom"><a href="https://www.fireislanddesign.com/" target="_blank" rel="noreferrer">© 2026 Fire Island Design</a><div><a href="${BASE}links/">Links</a><a href="${BASE}terms/">Terms</a><a href="${BASE}privacy/">Privacy</a><a href="${BASE}accessibility/">Accessibility</a><a href="${BASE}cookies/">Cookies</a><a href="${BASE}for-ai-agents/">For AI Agents</a></div></div>
   </footer>`;
 
-const heroLayers = ['9d11ded139e6cf5c','aaae81ed1b2a6f14','eb39a18095bff8d0','bc78b7644c4b34cf','de65ea25c6301b7b','ab5a0905f066c48a','6656a0646a9b1485','42bcd6f4066f81b7','2bd991da5d7fb669','8bb88b9c969a3802','17f89b6444fecc56','e14cb890b02ff331'];
+const heroLayers = ['1b803adec8b39002','9502b260f15d6709','124b2c747c19f639','27f3dc0403efc018','5f7173c1107522af','c9b8dfcc972486ab','d84c92dede6ffbbe','1e0514a7f0289d46','eb005f918f77c138','7e7a47185955a829','31a718288a66f884'];
 
 const highlights = [
   ['Matsuri Sushi Selection','$28','A curated set of seasonal nigiri and maki, featuring the freshest catch of the day.','cd9a771fe5bba468','7fecf084986818c5'],
@@ -61,7 +61,7 @@ ${nav()}
 <main>
   <section class="hero dark-texture">
     <div class="hero-art">${heroLayers.map((id,i)=>`<img src="${A}${id}.avif" alt="" aria-hidden="true" style="--i:${i}">`).join('')}</div>
-    <div class="hero-copy reveal"><h1>Japanese Dining,<br>Reimagined</h1><p>Modern Japanese Cuisine<br>Rooted in Tradition</p><div class="button-row"><a class="button primary" href="#full-menu">View Menu</a><a class="button ghost" href="#reservations">Book a Table</a></div></div>
+    <div class="hero-copy reveal"><h1>Japanese Dining,<br>Reimagined</h1><p>Modern Japanese Cuisine<br>Rooted in Tradition</p><div class="button-row"><a class="button primary" href="${BASE}menu/">View Menu</a><a class="button ghost" href="${BASE}reservations/">Book a Table</a></div></div>
   </section>
   <section class="story paper" id="our-story">
     <div class="story-copy reveal"><p class="eyebrow">Our Story</p><h2>A Modern Take on<br>Japanese Tradition</h2><p>Matsuri brings the timeless essence of Japanese cuisine into a modern dining experience. We honor traditional techniques, exceptional ingredients, and the spirit of omotenashi — Japanese hospitality — while crafting bold, contemporary flavors for today.</p></div>
@@ -70,7 +70,7 @@ ${nav()}
   <section class="highlights dark-texture" id="menu-highlights">
     <div class="section-heading reveal"><p class="eyebrow">Menu Highlights</p><h2>Guest Favorites</h2><p>Signature dishes that capture the spirit of Matsuri</p></div>
     <div class="highlight-grid">${highlights.map(([n,p,d,img,bg])=>`<article class="dish-card reveal" style="--paper:url('${A}${bg}.avif')"><img src="${A}${img}.avif" alt="${n}"><div><h3>${n}</h3><span>${p}</span></div><p>${d}</p></article>`).join('')}</div>
-    <a class="button primary center" href="#full-menu">View Full Menu</a>
+    <a class="button primary center" href="${BASE}menu/">View Full Menu</a>
   </section>
   <section class="stories paper" id="guest-stories"><div class="section-heading reveal"><p class="eyebrow">At Our Table</p><h2>A little Matsuri magic.</h2></div><div class="review-wrap"><div class="stars">★★★★★</div><blockquote id="review-quote">${reviews[0][0]}</blockquote><cite id="review-name">${reviews[0][1]}</cite><div class="review-dots">${reviews.map((_,i)=>`<button aria-label="Show review ${i+1}" data-review="${i}" class="${i===0?'active':''}"></button>`).join('')}</div></div></section>
   <section class="full-menu dark-texture" id="full-menu"><div class="menu-sun"></div><div class="section-heading reveal"><p class="eyebrow light">Explore the Menu</p><h2>A taste of Matsuri.</h2></div><div class="menu-tabs" role="tablist">${Object.keys(menu).map((k,i)=>`<button role="tab" aria-selected="${i===0}" data-menu="${k}" class="${i===0?'active':''}">${k}</button>`).join('')}</div><div id="menu-content">${menuMarkup()}</div><p class="menu-note">Made fresh, inspired by the season. All prices in USD.</p></section>
@@ -79,7 +79,33 @@ ${nav()}
     <article class="reveal"><img src="${A}def6c98d4e0d75ae.avif" alt="Matsuri’s lantern-lit tatami private dining room set for a group dinner"><p class="eyebrow">Tatami room · 10–20 guests</p><h3>Private Dining</h3><p>A lantern-lit room for birthdays, celebrations, and company dinners, with set menus shaped around your evening.</p></article>
     <article class="reveal"><img src="${A}142cc1f3a841ab1e.avif" alt="Sake flask and cups with gyoza, edamame and grilled skewers on a wooden table"><p class="eyebrow">Tue–Fri · 5–6:30 pm</p><h3>Sake & Small Plates Hour</h3><p>A rotating sake flight, half-price gyoza, and small plates from the robata grill — the easiest way to start the night.</p></article>
     </div><a class="button primary center" href="mailto:hello@matsuri.example?subject=Experiences%20enquiry">Enquire</a></section>
-  <section class="reservations paper" id="reservations"><div class="reservation-copy reveal"><p class="eyebrow">Reservations</p><h2>Dine With Us</h2><p>Join us for an unforgettable dining experience.<br>Reserve your table today.</p><a class="button primary" href="https://www.opentable.com/" target="_blank" rel="noreferrer">Reserve a Table</a></div></section>
+  <section class="reservations paper" id="reservations"><div class="reservation-copy reveal"><p class="eyebrow">Reservations</p><h2>Dine With Us</h2><p>Join us for an unforgettable dining experience.<br>Reserve your table today.</p><a class="button primary" href="${BASE}reservations/">Reserve a Table</a></div></section>
+</main>${footer()}`;
+
+const innerHero = (eyebrow,title,copy,image='90ad66876dcbc0a1') => `
+  <section class="inner-hero dark-texture" style="--hero-image:url('${A}${image}.avif')">
+    <div class="inner-hero-shade"></div>
+    <div class="inner-hero-copy reveal"><p class="eyebrow light">${eyebrow}</p><h1>${title}</h1><p>${copy}</p></div>
+  </section>`;
+
+const menuPage = () => `${nav()}<main>
+  ${innerHero('The Matsuri Menu','A taste of<br>Matsuri.','SEASONAL JAPANESE COOKING, MADE FOR SHARING.','094b7c819f321b0e')}
+  <section class="full-menu standalone-menu dark-texture" id="full-menu"><div class="menu-sun"></div><div class="section-heading reveal"><p class="eyebrow light">Explore the Menu</p><h2>Find your favorite.</h2><p>From small plates to one last cup</p></div><div class="menu-tabs" role="tablist">${Object.keys(menu).map((k,i)=>`<button role="tab" aria-selected="${i===0}" data-menu="${k}" class="${i===0?'active':''}">${k}</button>`).join('')}</div><div id="menu-content">${menuMarkup()}</div><p class="menu-note">Made fresh, inspired by the season. All prices in USD.</p></section>
+  <section class="page-cta paper"><div class="reveal"><p class="eyebrow">Your table is waiting</p><h2>Make an evening of it.</h2><p>Gather your favorite people and let us take care of the rest.</p><a class="button primary" href="${BASE}reservations/">Reserve a Table</a></div></section>
+</main>${footer()}`;
+
+const storyPage = () => `${nav()}<main>
+  ${innerHero('Our Story','Tradition,<br>served differently.','JAPANESE HOSPITALITY, SEASONAL INGREDIENTS, AND A MODERN POINT OF VIEW.','80de87b8f6efeac9')}
+  <section class="story story-page paper"><div class="story-copy reveal"><p class="eyebrow">Welcome to Matsuri</p><h2>A Modern Take on<br>Japanese Tradition</h2><p>Matsuri brings the timeless essence of Japanese cuisine into a modern dining experience. We honor traditional techniques, exceptional ingredients, and the spirit of omotenashi — Japanese hospitality — while crafting bold, contemporary flavors for today.</p><p>Our kitchen follows the seasons. Our dining room follows the rhythm of a good evening: unhurried, generous, and best shared.</p></div><div class="story-window reveal"><img src="${A}8859a6db4434df2e.avif" alt="Matsuri dining room with a long walnut table, chef counter and orange maple branch"></div></section>
+  <section class="story-values dark-texture"><div class="section-heading reveal"><p class="eyebrow">What guides us</p><h2>The Matsuri way.</h2></div><div class="value-grid"><article class="reveal"><span>01</span><h3>Season first</h3><p>We build each dish around ingredients at their best, allowing the menu to shift naturally through the year.</p></article><article class="reveal"><span>02</span><h3>Craft in every detail</h3><p>From dashi simmered slowly to fish sliced to order, traditional technique anchors everything we serve.</p></article><article class="reveal"><span>03</span><h3>Warm hospitality</h3><p>Omotenashi means anticipating what a guest might need and making every table feel genuinely welcome.</p></article></div></section>
+  <section class="page-gallery paper"><img src="${A}0f0d33f704c1fbc9.avif" alt="Chef preparing nigiri at the Matsuri counter"><img src="${A}def6c98d4e0d75ae.avif" alt="Lantern-lit private tatami dining room"><img src="${A}142cc1f3a841ab1e.avif" alt="Sake and Japanese small plates arranged on a table"></section>
+  <section class="page-cta dark-texture"><div class="reveal"><p class="eyebrow">Come gather</p><h2>Experience Matsuri.</h2><p>Join us for dinner, omakase at the counter, or a celebration in our tatami room.</p><a class="button primary" href="${BASE}reservations/">Reserve a Table</a></div></section>
+</main>${footer()}`;
+
+const reservationsPage = () => `${nav()}<main>
+  ${innerHero('Reservations','Dine with us.','PLAN A QUIET DINNER, A CELEBRATION, OR A SEAT AT THE OMAKASE COUNTER.','ce12e972c25dc3c8')}
+  <section class="booking-section paper"><div class="booking-grid"><div class="reveal"><p class="eyebrow">Reserve your table</p><h2>Plan your evening.</h2><p>For parties of one to seven, choose your preferred date and time below. For larger groups or private dining, use our contact page and our team will help shape the details.</p><dl class="booking-details"><dt>Dinner</dt><dd>Tuesday–Sunday from 5 pm</dd><dt>Omakase Counter</dt><dd>Thursday–Saturday · 8 seats</dd><dt>Private Dining</dt><dd>10–20 guests</dd></dl></div><form class="reservation-form reveal" novalidate><label>Full name <span>*</span><input required name="name" autocomplete="name"></label><label>Email address <span>*</span><input required type="email" name="email" autocomplete="email"></label><label>Phone number <span>*</span><input required type="tel" name="phone" autocomplete="tel"></label><label>Date <span>*</span><input required type="date" name="date"></label><label>Preferred time <span>*</span><select required name="time"><option value="">Choose a time</option><option>5:00 pm</option><option>5:30 pm</option><option>6:00 pm</option><option>6:30 pm</option><option>7:00 pm</option><option>7:30 pm</option><option>8:00 pm</option><option>8:30 pm</option><option>9:00 pm</option></select></label><label>Guests <span>*</span><select required name="guests"><option value="">Party size</option>${Array.from({length:7},(_,i)=>`<option>${i+1} ${i?'guests':'guest'}</option>`).join('')}</select></label><label class="wide">Occasion or requests<textarea name="notes" placeholder="Allergies, accessibility needs, celebrations…"></textarea></label><label class="check wide"><input required type="checkbox"> I agree to the <a href="${BASE}privacy/">Privacy Policy</a>.</label><button class="button primary wide" type="submit">Request a Table</button><p class="form-status wide" role="status"></p></form></div></section>
+  <section class="reservation-note dark-texture"><div class="reveal"><p class="eyebrow">Good to know</p><h2>Reservations are held for 15 minutes.</h2><p>Please tell us about allergies when booking. A reservation request is confirmed when you receive a confirmation message from the Matsuri team.</p><a class="button ghost" href="${BASE}contact/">Contact the Team</a></div></section>
 </main>${footer()}`;
 
 const faqs = [
@@ -112,7 +138,8 @@ const agents = () => `${nav()}<main class="legal-page dark-texture"><div class="
 
 const page = document.body.dataset.page || 'home';
 const root = document.querySelector('#app');
-root.innerHTML = page==='home' ? home() : page==='contact' ? contact() : page==='links' ? links() : page==='for-ai-agents' ? agents() : legal(page);
+const pages = {home,menu:menuPage,'our-story':storyPage,reservations:reservationsPage,contact,links,'for-ai-agents':agents};
+root.innerHTML = pages[page] ? pages[page]() : legal(page);
 
 document.querySelector('.nav-toggle')?.addEventListener('click',e=>{const open=document.body.classList.toggle('nav-open');e.currentTarget.setAttribute('aria-expanded',String(open));});
 document.querySelectorAll('.main-nav a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('nav-open')));
@@ -123,7 +150,10 @@ document.querySelectorAll('[data-review]').forEach(btn=>btn.addEventListener('cl
 
 document.querySelectorAll('.faq-list article button').forEach(btn=>btn.addEventListener('click',()=>{const item=btn.closest('article');const open=item.classList.toggle('open');btn.setAttribute('aria-expanded',String(open));btn.querySelector('b').textContent=open?'−':'+';}));
 
-document.querySelector('.contact-form')?.addEventListener('submit',e=>{e.preventDefault();e.currentTarget.querySelector('.form-status').textContent='Thank you — your note is ready. Please email hello@matsuri.example to send it.';});
+document.querySelector('.contact-form')?.addEventListener('submit',e=>{e.preventDefault();const form=e.currentTarget;if(!form.checkValidity()){form.reportValidity();return}form.querySelector('.form-status').textContent='Thank you — your message has been received. The Matsuri team will be in touch shortly.';form.reset();});
+
+const reservationForm=document.querySelector('.reservation-form');
+if(reservationForm){const date=reservationForm.elements.date;date.min=new Date().toISOString().slice(0,10);reservationForm.addEventListener('submit',e=>{e.preventDefault();const form=e.currentTarget;const status=form.querySelector('.form-status');if(!form.checkValidity()){status.textContent='Please complete the required fields before requesting your table.';form.reportValidity();return}status.textContent='Thank you — your reservation request has been received. We’ll confirm your table by email shortly.';form.reset();date.min=new Date().toISOString().slice(0,10);});}
 
 const io = 'IntersectionObserver' in window ? new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');io.unobserve(entry.target)}}),{threshold:.12}) : null;
 document.querySelectorAll('.reveal').forEach(el=>io?io.observe(el):el.classList.add('visible'));
