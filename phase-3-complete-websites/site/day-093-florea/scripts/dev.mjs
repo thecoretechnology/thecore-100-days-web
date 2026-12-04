@@ -1,0 +1,2 @@
+import {copyFileSync} from 'node:fs';import {execFileSync} from 'node:child_process';import {dirname,join} from 'node:path';import {fileURLToPath} from 'node:url';
+const root=join(dirname(fileURLToPath(import.meta.url)),'..');copyFileSync(join(root,'src','index.template.html'),join(root,'index.html'));execFileSync(process.execPath,[join(root,'node_modules','vite','bin','vite.js'),'--host','127.0.0.1','--port','4193'],{cwd:root,stdio:'inherit'});
