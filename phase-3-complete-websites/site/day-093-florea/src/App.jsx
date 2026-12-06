@@ -15,10 +15,174 @@ function Header(){const[open,setOpen]=useState(false);return <header className="
 function Label({n,children}){return <div className="label"><span>{n}</span><i/>{children}</div>}
 function Arrow(){return <span className="arrow">↗</span>}
 
-function Planter({config}){const group=useRef();useFrame(({clock,pointer},d)=>{if(!group.current)return;group.current.rotation.y=THREE.MathUtils.damp(group.current.rotation.y,clock.elapsedTime*.13+pointer.x*.22,3,d);group.current.rotation.x=THREE.MathUtils.damp(group.current.rotation.x,-.06-pointer.y*.07,3,d)});const profile=useMemo(()=>{const sets={Flute:[[0,0],[.76,.05],[.84,.35],[.82,1.7],[.9,2.35],[.78,2.55]],Bowl:[[0,0],[.55,.02],[.9,.35],[1.05,1.05],[.95,1.55],[.72,1.7]],Column:[[0,0],[.68,.04],[.7,2.2],[.82,2.45],[.78,2.55]],Tulip:[[0,0],[.48,.04],[.72,.65],[.58,1.35],[.9,2.1],[.98,2.45]]};return sets[config.shape].map(([x,y])=>new THREE.Vector2(x,y-1.25))},[config.shape]);const color={Cream:'#d8c6a8',Sand:'#b69b77',Moss:'#68715a',Terracotta:'#a65c3f',Charcoal:'#3f403b'}[config.color];const rough={Travertine:.86,Ceramic:.22,Concrete:.95}[config.material];return <group ref={group} scale={1.25}><mesh castShadow receiveShadow><latheGeometry args={[profile,96]}/><meshPhysicalMaterial color={color} roughness={rough} metalness={0} clearcoat={config.material==='Ceramic'?.75:.08} clearcoatRoughness={.22}/></mesh><mesh position={[0,1.27,0]} rotation={[Math.PI/2,0,0]}><torusGeometry args={[profile.at(-1).x,.055,16,96]}/><meshStandardMaterial color={color} roughness={rough}/></mesh>{config.plant!=='None'&&<group position={[0,1.45,0]}>{Array.from({length:config.plant==='Olive'?15:10},(_,i)=>{const a=i*2.4,y=i*.12;return <mesh key={i} position={[Math.cos(a)*(.22+y*.08),y,Math.sin(a)*(.22+y*.08)]} rotation={[0,a,.3*Math.sin(a)]} scale={config.plant==='Monstera'?[.32,.11,.22]:[.22,.08,.12]}><sphereGeometry args={[1,18,10]}/><meshStandardMaterial color={config.plant==='Olive'?'#78806b':'#425a39'} roughness={.8}/></mesh>})}<mesh position={[0,.55,0]}><cylinderGeometry args={[.025,.04,1.4,10]}/><meshStandardMaterial color="#51604b"/></mesh></group>}</group>}
-function PotCanvas({config}){return <Canvas camera={{position:[0,.2,5.6],fov:34}} dpr={[1,1.5]} shadows gl={{antialias:true,alpha:true}}><ambientLight intensity={1.5}/><hemisphereLight args={['#fff7df','#575041',2.4]}/><spotLight position={[-4,6,5]} intensity={60} angle={.45} penumbra={.8} castShadow/><pointLight position={[4,1,3]} intensity={22} color="#d6a46d"/><Planter config={config}/><mesh position={[0,-1.7,0]} rotation={[-Math.PI/2,0,0]} receiveShadow><circleGeometry args={[2.2,64]}/><shadowMaterial transparent opacity={.18}/></mesh></Canvas>}
+const stageData=[
+  {name:'Intro',title:'Create your own pot',copy:'Design a pot that fits your style, space, and plants perfectly. Scroll to begin.'},
+  {name:'Shape',title:'Choose your shape',copy:'Scroll to see every form — or pick one.'},
+  {name:'Material',title:'Feel the material',copy:'Stone, ceramic or terracotta — each finish has its own character.'},
+  {name:'Color',title:'Find your color',copy:'Choose a tone that belongs in your space.'},
+  {name:'Plant',title:'Bring it to life',copy:'Pair your pot with a plant and watch it grow.'},
+  {name:'Final',title:'Made by you',copy:'Your one-of-one Floréa planter is ready.'}
+];
 
-function Configurator(){const stages=['Shape','Material','Color','Plant','Delivery','Yours'];const[step,setStep]=useState(0);const[config,setConfig]=useState({shape:'Flute',material:'Travertine',color:'Cream',plant:'None',delivery:'Standard'});const opts={Shape:['Flute','Bowl','Column','Tulip'],Material:['Travertine','Ceramic','Concrete'],Color:['Cream','Sand','Moss','Terracotta','Charcoal'],Plant:['None','Monstera','Olive'],Delivery:['Standard','Express','White glove']};const price=59+({Travertine:0,Ceramic:8,Concrete:4}[config.material])+({None:0,Monstera:38,Olive:62}[config.plant])+({Standard:0,Express:14,'White glove':29}[config.delivery]);const set=(v)=>setConfig({...config,[stages[step].toLowerCase()]:v});return <section id="customize" className="configurator"><div className="studio-meta"><span>HAND-FINISHED · NATURAL MATERIALS · SHIPS IN 7–10 DAYS</span><b>FLORÉA STUDIO<br/><small>POT CONFIGURATOR — MADE TO ORDER</small></b></div><div className="config-copy"><Label n="06">CUSTOMIZE</Label><h2>{step===0?'Choose your shape':step===1?'Feel the material':step===2?'Find your color':step===3?'Pair it with life':step===4?'Choose delivery':'Made by you'}</h2><p>{step<5?'Every detail changes live. Choose what feels right for your home.':'Your one-of-one Floréa planter is ready.'}</p>{step<5&&<div className="choices">{opts[stages[step]].map(v=><button key={v} className={config[stages[step].toLowerCase()]===v?'active':''} onClick={()=>set(v)}>{v}</button>)}</div>}<div className="step-actions"><button disabled={step===0} onClick={()=>setStep(step-1)}>Previous</button><button onClick={()=>setStep(Math.min(5,step+1))}>{step===5?'Add to basket':'Continue'}</button></div><div className="stage-number">0{step+1}<small>/06 &nbsp; {stages[step]}</small></div></div><div className="pot-view"><PotCanvas config={config}/></div><aside className="summary"><b>YOUR POT</b><dl><div><dt>Shape</dt><dd>{config.shape}</dd></div><div><dt>Material</dt><dd>{config.material}</dd></div><div><dt>Color</dt><dd>{config.color}</dd></div><div><dt>Plant</dt><dd>{config.plant}</dd></div><div><dt>Delivery</dt><dd>{config.delivery}</dd></div></dl><span>ESTIMATED <strong>€{price}</strong></span></aside><div className="progress">{stages.map((s,i)=><button key={s} className={i===step?'active':''} onClick={()=>setStep(i)}>0{i+1} {s}</button>)}</div></section>}
+const potProfiles={
+  Flute:[[.58,0],[.73,.05],[.78,.28],[.79,1.65],[.84,2.25],[.78,2.5],[.73,2.56]],
+  Bowl:[[.45,0],[.62,.05],[.86,.3],[1.02,.88],[1.03,1.42],[.92,1.65],[.82,1.72]],
+  Column:[[.61,0],[.69,.05],[.71,.28],[.71,1.75],[.76,2.25],[.8,2.48],[.75,2.54]],
+  Tulip:[[.42,0],[.55,.06],[.69,.52],[.6,1.2],[.76,1.95],[.96,2.38],[.9,2.48]]
+};
+
+function makePoreTexture(){
+  const canvas=document.createElement('canvas');
+  canvas.width=canvas.height=192;
+  const ctx=canvas.getContext('2d');
+  ctx.fillStyle='#b8b8b8';ctx.fillRect(0,0,192,192);
+  let seed=23;
+  const random=()=>((seed=seed*48271%2147483647)/2147483647);
+  for(let i=0;i<260;i++){
+    const x=random()*192,y=random()*192,r=.35+random()*2.3;
+    ctx.fillStyle=`rgba(30,30,30,${.08+random()*.28})`;
+    ctx.beginPath();ctx.ellipse(x,y,r,r*(.25+random()*.7),random()*Math.PI,0,Math.PI*2);ctx.fill();
+  }
+  const texture=new THREE.CanvasTexture(canvas);
+  texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.repeat.set(3,3);
+  return texture;
+}
+
+function Leaf({i,type}){
+  const angle=i*2.18;
+  const level=i%5;
+  const isOlive=type==='Olive';
+  const radius=.2+level*.055;
+  return <group position={[Math.cos(angle)*radius,.18+level*.26,Math.sin(angle)*radius]} rotation={[0,-angle,.28*Math.sin(angle)]}>
+    <mesh rotation={[0,0,.55]} scale={isOlive?[.28,.065,.09]:[.42,.12,.16]} castShadow>
+      <sphereGeometry args={[1,24,12]}/><meshStandardMaterial color={isOlive?'#77806a':'#405c3b'} roughness={.82}/>
+    </mesh>
+  </group>
+}
+
+function Planter({config,progress,reducedMotion}){
+  const group=useRef(),body=useRef(),ribs=useRef(),plant=useRef(),material=useRef();
+  const texture=useMemo(makePoreTexture,[]);
+  const geometry=useMemo(()=>{
+    const names=Object.keys(potProfiles);
+    const geometries=names.map(name=>new THREE.LatheGeometry(potProfiles[name].map(([x,y])=>new THREE.Vector2(x,y-1.25)),96));
+    const base=geometries[0];
+    base.morphAttributes.position=geometries.slice(1).map(g=>g.attributes.position);
+    return base;
+  },[]);
+  useEffect(()=>{body.current?.updateMorphTargets()},[geometry]);
+  useEffect(()=>()=>{texture.dispose();geometry.dispose()},[texture,geometry]);
+  useFrame(({clock,pointer,camera},delta)=>{
+    if(!group.current||!body.current)return;
+    const stage=Math.min(5,progress*5);
+    const macro=Math.max(0,1-Math.abs(stage-2)*1.45);
+    const final=Math.max(0,stage-4);
+    const shapeIndex=Math.max(0,['Flute','Bowl','Column','Tulip'].indexOf(config.shape));
+    body.current.morphTargetInfluences?.forEach((_,i)=>body.current.morphTargetInfluences[i]=THREE.MathUtils.damp(body.current.morphTargetInfluences[i],shapeIndex===i+1?1:0,4,delta));
+    const colors={Cream:'#d8c6aa',Sand:'#b69b77',Moss:'#68715a',Terracotta:'#a75d43',Charcoal:'#3d3b34'};
+    const targetColor=new THREE.Color(stage<3?'#d8c6aa':colors[config.color]);
+    material.current?.color.lerp(targetColor,1-Math.exp(-4*delta));
+    if(material.current){
+      const rough={Travertine:.78,Ceramic:.2,Concrete:.96}[config.material];
+      material.current.roughness=THREE.MathUtils.damp(material.current.roughness,stage<2?.78:rough,4,delta);
+      material.current.clearcoat=THREE.MathUtils.damp(material.current.clearcoat,config.material==='Ceramic'&&stage>=2?.72:.08,4,delta);
+      material.current.bumpScale=THREE.MathUtils.damp(material.current.bumpScale,config.material==='Ceramic'?.018:.06,4,delta);
+    }
+    const idle=reducedMotion?0:Math.sin(clock.elapsedTime*.62)*.055;
+    group.current.position.y=THREE.MathUtils.damp(group.current.position.y,idle+(final*.08),3,delta);
+    group.current.rotation.y=THREE.MathUtils.damp(group.current.rotation.y,(reducedMotion?-.2:clock.elapsedTime*.09)+pointer.x*.12+stage*.12,3,delta);
+    group.current.rotation.x=THREE.MathUtils.damp(group.current.rotation.x,-.08+pointer.y*-.045,3,delta);
+    group.current.rotation.z=THREE.MathUtils.damp(group.current.rotation.z,stage<1?-.1:0,3,delta);
+    const scale=.72+Math.min(1,stage)*.18-final*.08;
+    group.current.scale.setScalar(THREE.MathUtils.damp(group.current.scale.x,scale,3,delta));
+    if(ribs.current)ribs.current.visible=config.shape!=='Bowl';
+    if(plant.current){
+      const grow=Math.max(0,Math.min(1,(stage-3.35)/.55));
+      plant.current.scale.setScalar(THREE.MathUtils.damp(plant.current.scale.x,grow,3,delta));
+    }
+    camera.position.z=THREE.MathUtils.damp(camera.position.z,5.65-macro*3.7+final*.25,3.5,delta);
+    camera.position.x=THREE.MathUtils.damp(camera.position.x,macro*-.12,3,delta);
+    camera.position.y=THREE.MathUtils.damp(camera.position.y,macro*.2,3,delta);
+    camera.lookAt(0,0,0);
+  });
+  const rimRadius=potProfiles[config.shape].at(-1)[0];
+  const potColor={Cream:'#d8c6aa',Sand:'#b69b77',Moss:'#68715a',Terracotta:'#a75d43',Charcoal:'#3d3b34'}[config.color];
+  return <group ref={group} scale={1.18}>
+    <mesh ref={body} geometry={geometry} castShadow receiveShadow>
+      <meshPhysicalMaterial ref={material} color={potColor} roughness={.78} metalness={0} clearcoat={.08} clearcoatRoughness={.28} bumpMap={texture} bumpScale={.06}/>
+    </mesh>
+    <group ref={ribs}>{Array.from({length:32},(_,i)=>{const a=i/32*Math.PI*2;return <mesh key={i} position={[Math.cos(a)*.805,0,Math.sin(a)*.805]} rotation={[0,-a,0]} castShadow>
+      <capsuleGeometry args={[.022,2.18,5,8]}/><meshStandardMaterial color={potColor} roughness={.74} bumpMap={texture} bumpScale={.035}/>
+    </mesh>})}</group>
+    <mesh position={[0,1.31,0]} rotation={[Math.PI/2,0,0]} castShadow>
+      <torusGeometry args={[rimRadius-.02,.075,18,96]}/><meshPhysicalMaterial color={potColor} roughness={.62} bumpMap={texture} bumpScale={.035}/>
+    </mesh>
+    <mesh position={[0,1.16,0]} rotation={[0,0,0]}>
+      <cylinderGeometry args={[Math.max(.34,rimRadius-.11),Math.max(.31,rimRadius-.15),.28,64,1,true]}/><meshStandardMaterial color="#564c3d" roughness={1} side={THREE.BackSide}/>
+    </mesh>
+    <mesh position={[0,1.03,0]} rotation={[-Math.PI/2,0,0]}>
+      <circleGeometry args={[Math.max(.3,rimRadius-.15),64]}/><meshStandardMaterial color="#41392f" roughness={1}/>
+    </mesh>
+    <group ref={plant} position={[0,1.25,0]} scale={0}>
+      {Array.from({length:config.plant==='Olive'?20:15},(_,i)=><Leaf key={i} i={i} type={config.plant}/>) }
+      {Array.from({length:5},(_,i)=><mesh key={'stem'+i} position={[(i-2)*.08,.65,0]} rotation={[0,0,(i-2)*-.09]} castShadow><cylinderGeometry args={[.018,.028,1.35,10]}/><meshStandardMaterial color="#536047" roughness={.9}/></mesh>)}
+    </group>
+  </group>
+}
+
+function PotCanvas({config,progress,reducedMotion}){
+  return <Canvas camera={{position:[0,0,5.65],fov:34}} dpr={[1,1.7]} shadows gl={{antialias:true,alpha:true,powerPreference:'high-performance'}} onCreated={({gl})=>{gl.toneMapping=THREE.ACESFilmicToneMapping;gl.toneMappingExposure=1.05}}>
+    <ambientLight intensity={.65}/><hemisphereLight args={['#fff8e9','#655d50',1.55]}/>
+    <spotLight position={[-4,6,5]} intensity={55} angle={.42} penumbra={.85} castShadow shadow-mapSize={[1024,1024]}/>
+    <spotLight position={[4,2,4]} intensity={24} angle={.5} penumbra={1} color="#d5a477"/>
+    <pointLight position={[-2,-1,2]} intensity={6} color="#f2d6ae"/>
+    <Planter config={config} progress={progress} reducedMotion={reducedMotion}/>
+    <mesh position={[0,-1.68,0]} rotation={[-Math.PI/2,0,0]} receiveShadow><circleGeometry args={[2.1,64]}/><shadowMaterial transparent opacity={.2}/></mesh>
+  </Canvas>
+}
+
+function Configurator(){
+  const sectionRef=useRef();
+  const[step,setStep]=useState(0),[progress,setProgress]=useState(0),[added,setAdded]=useState(false);
+  const[config,setConfig]=useState({shape:'Flute',material:'Travertine',color:'Cream',plant:'Monstera'});
+  const reducedMotion=useMemo(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches,[]);
+  const options={Shape:['Flute','Bowl','Column','Tulip'],Material:['Travertine','Ceramic','Concrete'],Color:['Cream','Sand','Moss','Terracotta','Charcoal'],Plant:['Monstera','Olive']};
+  useEffect(()=>{
+    if(reducedMotion)return;
+    const trigger=ScrollTrigger.create({trigger:sectionRef.current,start:'top top',end:'bottom bottom',scrub:.45,onUpdate:self=>{
+      setProgress(self.progress);setStep(Math.min(5,Math.round(self.progress*5)));
+    }});
+    return()=>trigger.kill();
+  },[reducedMotion]);
+  const goTo=i=>{
+    setStep(i);setProgress(i/5);
+    if(reducedMotion)return;
+    const section=sectionRef.current;
+    window.scrollTo({top:section.offsetTop+(section.scrollHeight-window.innerHeight)*(i/5),behavior:'smooth'});
+  };
+  const key=stageData[step].name;
+  const selected=key==='Shape'?config.shape:key==='Material'?config.material:key==='Color'?config.color:key==='Plant'?config.plant:null;
+  const choose=value=>setConfig(current=>({...current,[key.toLowerCase()]:value}));
+  const price=59+({Travertine:0,Ceramic:8,Concrete:4}[config.material])+({Monstera:38,Olive:62}[config.plant]);
+  return <section id="customize" ref={sectionRef} className="configurator" data-step={step}>
+    <div className="config-sticky">
+      <div className="config-blob blob-one"/><div className="config-blob blob-two"/>
+      <div className="studio-meta"><span>HAND-FINISHED · NATURAL MATERIALS · SHIPS IN 7–10 DAYS</span><b>FLORÉA STUDIO<br/><small>POT CONFIGURATOR — MADE TO ORDER</small></b></div>
+      <div className="config-copy" key={step}>
+        <Label n={String(step).padStart(2,'0')}>{key.toUpperCase()}</Label>
+        <h2>{stageData[step].title}</h2><p>{stageData[step].copy}</p>
+        {options[key]&&<div className="choices" aria-label={key+' choices'}>{options[key].map(value=><button key={value} className={selected===value?'active':''} onClick={()=>choose(value)}>{value}</button>)}</div>}
+        <div className="step-actions"><button disabled={step===0} onClick={()=>goTo(step-1)}>Previous</button>{step<5?<button onClick={()=>goTo(step+1)}>Continue</button>:<button onClick={()=>setAdded(true)}>{added?'Added ✓':'Add to basket'}</button>}</div>
+        <div className="stage-number">{String(step).padStart(2,'0')}<small>/05 &nbsp; {key.toUpperCase()}</small></div>
+      </div>
+      <div className="pot-view" aria-label="Interactive 3D preview of your ceramic pot"><PotCanvas config={config} progress={progress} reducedMotion={reducedMotion}/></div>
+      {step===2&&<div className="material-study" aria-hidden="true"><span>MACRO ×12</span><strong>{config.material}</strong><span>NATURAL PORES · 1–3 MM</span></div>}
+      <aside className="summary"><b>YOUR POT</b><dl><div><dt>Shape</dt><dd>{config.shape}</dd></div><div><dt>Material</dt><dd>{config.material}</dd></div><div><dt>Color</dt><dd>{config.color}</dd></div><div><dt>Plant</dt><dd>{config.plant}</dd></div><div><dt>Size</dt><dd>Ø 26 × 46 cm</dd></div></dl><span>ESTIMATED <strong>€{price}</strong></span></aside>
+      <div className="progress" aria-label="Configurator progress">{stageData.map((stage,i)=><button key={stage.name} className={i===step?'active':''} onClick={()=>goTo(i)}>{String(i).padStart(2,'0')} {stage.name}</button>)}</div>
+      <div className="scroll-cue">◯ &nbsp; SCROLL TO CONTINUE</div><div className="config-ticker">HAND-FINISHED STONE · MADE TO ORDER · NATURAL MATERIALS · PAIRED WITH THE RIGHT PLANT · DELIVERED WITH CARE</div>
+    </div>
+  </section>
+}
 
 function App(){const[space,setSpace]=useState(0);const[teamStart,setTeamStart]=useState(0);const[email,setEmail]=useState('');const[msg,setMsg]=useState('');useEffect(()=>{const ctx=gsap.context(()=>{gsap.from('.hero-copy>*',{y:32,opacity:0,duration:1.1,stagger:.12,ease:'power3.out'});gsap.utils.toArray('.reveal').forEach(el=>gsap.from(el,{y:55,opacity:0,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 87%',once:true}}));gsap.utils.toArray('.parallax').forEach(img=>gsap.fromTo(img,{yPercent:-5},{yPercent:5,ease:'none',scrollTrigger:{trigger:img,start:'top bottom',end:'bottom top',scrub:.7}}))});return()=>ctx.revert()},[]);const submit=e=>{e.preventDefault();if(!/^\S+@\S+\.\S+$/.test(email)){setMsg('Please enter a valid email address.');return}setMsg('Welcome to the Floréa community.');setEmail('')};return <><Header/><main id="top"><section className="hero"><img src={A+'hero.webp'} alt="Sunlit Mediterranean room with plants"/><div className="hero-copy"><h1>Bring nature<br/>closer to home.</h1><p>Beautiful plants for a happier,<br/>healthier you.</p><div><a className="button dark" href="#customize">Design your pot <Arrow/></a><a className="button" href="#bestsellers">Shop Plants</a></div><ul><li>⌁ <span>Healthy<br/><b>& Fresh Plants</b></span></li><li>▣ <span>Fast & Reliable<br/><b>Delivery</b></span></li><li>♧ <span>Expert Care<br/><b>Guides</b></span></li></ul></div></section>
 <section id="categories" className="section categories"><div className="section-head reveal"><Label n="02">SHOP BY CATEGORY</Label><a href="#bestsellers">View All</a></div><div className="category-grid">{categories.map((c,i)=><a href="#bestsellers" className="category reveal" key={c[0]}><span>0{i+1}</span><img src={A+c[2]} alt=""/><div><h3>{c[0]}</h3><p>{c[1]}</p></div><Arrow/></a>)}</div></section>
