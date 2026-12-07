@@ -1,6 +1,6 @@
 import React,{useEffect,useLayoutEffect,useMemo,useRef}from'react';
 import{Canvas,useFrame}from'@react-three/fiber';
-import{Link,Navigate,Route,Routes,useLocation}from'react-router-dom';
+import{Link,Navigate,Route,Routes,useLocation,useNavigate}from'react-router-dom';
 import*as THREE from'three';
 import gsap from'gsap';
 import{ScrollTrigger}from'gsap/ScrollTrigger';
@@ -116,6 +116,7 @@ function Project({project,index}){return <article className={'project p'+(index+
 
 function HomePage(){
   const root=useRef();
+  const navigate=useNavigate(),leaving=useRef(false),touchStart=useRef(0);
   useEffect(()=>{
     const ctx=gsap.context(()=>{
       gsap.from('.hero-name span',{yPercent:110,duration:1.2,stagger:.09,ease:'power4.out',delay:.15});
@@ -123,6 +124,15 @@ function HomePage(){
     },root);
     return()=>ctx.revert();
   },[]);
+  useEffect(()=>{
+    const openWork=()=>{if(!leaving.current){leaving.current=true;navigate('/work/');}};
+    const wheel=e=>{if(e.deltaY>18)openWork();};
+    const key=e=>{if(['ArrowDown','PageDown','End',' '].includes(e.key))openWork();};
+    const touchstart=e=>{touchStart.current=e.touches[0]?.clientY||0;};
+    const touchend=e=>{if(touchStart.current-(e.changedTouches[0]?.clientY||0)>45)openWork();};
+    window.addEventListener('wheel',wheel,{passive:true});window.addEventListener('keydown',key);window.addEventListener('touchstart',touchstart,{passive:true});window.addEventListener('touchend',touchend,{passive:true});
+    return()=>{window.removeEventListener('wheel',wheel);window.removeEventListener('keydown',key);window.removeEventListener('touchstart',touchstart);window.removeEventListener('touchend',touchend);};
+  },[navigate]);
   return <main id="top" ref={root}><section className="hero">
       <picture><source media="(max-width:650px)" srcSet={A+'hero-mobile.avif'}/><img src={A+'hero-desktop.avif'} alt="Ali Navarro filming with a stabilized camera"/></picture>
       <div className="hero-shade"/>
