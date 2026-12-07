@@ -1,5 +1,6 @@
-import React,{useEffect,useMemo,useRef}from'react';
+import React,{useEffect,useLayoutEffect,useMemo,useRef}from'react';
 import{Canvas,useFrame}from'@react-three/fiber';
+import{Link,Navigate,Route,Routes,useLocation}from'react-router-dom';
 import*as THREE from'three';
 import gsap from'gsap';
 import{ScrollTrigger}from'gsap/ScrollTrigger';
@@ -53,7 +54,7 @@ void main(){
   gl_FragColor=vec4(vec3(.96),uOpacity*vAlpha*(core+glow));
 }`;
 
-function ParticleField(){
+function ParticleField({page}){
   const material=useRef(),points=useRef(),mouse=useRef(new THREE.Vector2());
   const count=useMemo(()=>window.innerWidth<700?7000:16000,[]);
   const geometry=useMemo(()=>{
@@ -92,9 +93,11 @@ function ParticleField(){
   useFrame(({clock},delta)=>{
     if(!material.current)return;
     const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const target=Math.min(1,scrollY/(innerHeight*2.65));
+    const pageOffset=page==='work'?.28:page==='contact'?1:0;
+    const target=Math.min(1,pageOffset+scrollY/(innerHeight*2.65));
     material.current.uniforms.uScatter.value=THREE.MathUtils.damp(material.current.uniforms.uScatter.value,target,reduced?20:2.1,delta);
-    material.current.uniforms.uOpacity.value=THREE.MathUtils.damp(material.current.uniforms.uOpacity.value,Math.min(1,scrollY/(innerHeight*.42)),reduced?20:3.2,delta);
+    const opacity=page==='home'?Math.min(1,scrollY/(innerHeight*.42)):1;
+    material.current.uniforms.uOpacity.value=THREE.MathUtils.damp(material.current.uniforms.uOpacity.value,opacity,reduced?20:3.2,delta);
     material.current.uniforms.uMouse.value.lerp(mouse.current,.055);
     material.current.uniforms.uTime.value=reduced?0:clock.elapsedTime;
     points.current.rotation.y=Math.sin(clock.elapsedTime*.08)*.045;
@@ -102,41 +105,69 @@ function ParticleField(){
   return <points ref={points} geometry={geometry} frustumCulled={false}><shaderMaterial ref={material} uniforms={uniforms} vertexShader={vertexShader} fragmentShader={fragmentShader} transparent depthWrite={false} blending={THREE.AdditiveBlending}/></points>;
 }
 
-function ParticleCanvas(){return <div className="particle-layer" aria-hidden="true"><Canvas camera={{position:[0,0,7],fov:56}} dpr={[1,1.6]} gl={{antialias:false,alpha:true,powerPreference:'high-performance'}}><ParticleField/></Canvas></div>}
+function ParticleCanvas({page}){return <div className="particle-layer" aria-hidden="true"><Canvas camera={{position:[0,0,7],fov:56}} dpr={[1,1.6]} gl={{antialias:false,alpha:true,powerPreference:'high-performance'}}><ParticleField page={page}/></Canvas></div>}
 
-function Header(){return <header><a href="#top" className="mark">AN</a><span className="rec"><i/>REC</span><a href="#contact">CONTACT</a></header>}
+function Header(){return <header><Link to="/" className="mark">AN</Link><span className="rec"><i/>REC</span><Link to="/contact/">CONTACT</Link></header>}
 
 function Project({project,index}){return <article className={'project p'+(index+1)}>
   <div className="project-frame"><img src={A+project[2]} alt={project[0]}/><span className="project-index">0{index+1}</span></div>
   <div className="project-meta"><h3>{project[0]}</h3><p>{project[1]}</p></div>
 </article>}
 
-function App(){
+function HomePage(){
+  const root=useRef();
   useEffect(()=>{
     const ctx=gsap.context(()=>{
       gsap.from('.hero-name span',{yPercent:110,duration:1.2,stagger:.09,ease:'power4.out',delay:.15});
       gsap.from('.hero-service span',{y:18,opacity:0,duration:.8,stagger:.08,ease:'power3.out',delay:.65});
-      gsap.utils.toArray('.project').forEach((card,i)=>gsap.fromTo(card,{y:150,opacity:0,scale:.94},{y:0,opacity:1,scale:1,ease:'power3.out',scrollTrigger:{trigger:card,start:'top 91%',end:'top 44%',scrub:.8},delay:i*.01}));
-      gsap.from('.contact-inner>*',{opacity:0,y:50,stagger:.1,ease:'power3.out',scrollTrigger:{trigger:'#contact',start:'top 70%',end:'top 25%',scrub:.7}});
-    });
+    },root);
     return()=>ctx.revert();
   },[]);
-  return <><Header/><ParticleCanvas/><main id="top">
-    <section className="hero">
+  return <main id="top" ref={root}><section className="hero">
       <picture><source media="(max-width:650px)" srcSet={A+'hero-mobile.avif'}/><img src={A+'hero-desktop.avif'} alt="Ali Navarro filming with a stabilized camera"/></picture>
       <div className="hero-shade"/>
       <h1 className="hero-name"><span>ALI</span><span>NAVARRO</span></h1>
       <div className="hero-service"><span>PHOTOGRAPHY</span><span>VIDEO</span><span>EDIT</span></div>
-      <a className="scroll-label" href="#work">SCROLL</a>
-    </section>
-    <section id="work" className="work">
+      <Link className="scroll-label" to="/work/">SCROLL</Link>
+    </section></main>;
+}
+
+function WorkPage(){
+  const root=useRef();
+  useEffect(()=>{
+    const ctx=gsap.context(()=>{
+      gsap.utils.toArray('.project').forEach((card,i)=>gsap.fromTo(card,{y:150,opacity:0,scale:.94},{y:0,opacity:1,scale:1,ease:'power3.out',scrollTrigger:{trigger:card,start:'top 91%',end:'top 44%',scrub:.8},delay:i*.01}));
+    },root);
+    ScrollTrigger.refresh();return()=>ctx.revert();
+  },[]);
+  return <main id="top" ref={root}><section id="work" className="work">
       <div className="work-heading"><h2>SELECTED WORK</h2><span>08 PROJECTS</span></div>
       <div className="project-list">{projects.map((p,i)=><Project key={p[0]} project={p} index={i}/>)}</div>
-    </section>
-    <section id="contact" className="contact">
+    </section></main>;
+}
+
+function ContactPage(){
+  const root=useRef();
+  useEffect(()=>{
+    const ctx=gsap.context(()=>gsap.from('.contact-inner>*',{opacity:0,y:50,duration:.8,stagger:.1,ease:'power3.out'}),root);
+    return()=>ctx.revert();
+  },[]);
+  return <main id="top" ref={root}><section id="contact" className="contact">
       <div className="contact-inner"><h2>LET’S ROLL.</h2><div className="contact-actions"><a className="primary" href="mailto:hello@alinavarro.com">Email</a><a href="https://wa.me/15550100199">WhatsApp</a><a href="tel:+15550100199">Call</a></div><a className="email" href="mailto:hello@alinavarro.com">hello@alinavarro.com</a></div>
       <footer><span>© ALI NAVARRO</span><span>PHOTO &amp; VIDEO</span></footer>
-    </section>
-  </main></>
+    </section></main>;
+}
+
+function RouteEffects(){
+  const{pathname}=useLocation();
+  useLayoutEffect(()=>{window.scrollTo(0,0);requestAnimationFrame(()=>ScrollTrigger.refresh());},[pathname]);
+  useEffect(()=>{document.title=pathname.startsWith('/work')?'Selected Work — Ali Navarro':pathname.startsWith('/contact')?'Contact — Ali Navarro':'Ali Navarro — Photo & Video';},[pathname]);
+  return null;
+}
+
+function App(){
+  const{pathname}=useLocation();
+  const page=pathname.startsWith('/work')?'work':pathname.startsWith('/contact')?'contact':'home';
+  return <><RouteEffects/><Header/><ParticleCanvas page={page}/><Routes><Route path="/" element={<HomePage/>}/><Route path="/work/" element={<WorkPage/>}/><Route path="/contact/" element={<ContactPage/>}/><Route path="*" element={<Navigate to="/" replace/>}/></Routes></>;
 }
 export default App;
