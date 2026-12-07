@@ -1,0 +1,6 @@
+{
+  "name":"day-095-meridian","private":true,"version":"1.0.0","type":"module",
+  "scripts":{"dev":"node scripts/dev.mjs","build":"node scripts/build.mjs","preview":"vite preview --host 127.0.0.1 --port 4195"},
+  "dependencies":{"@react-three/fiber":"^9.4.0","gsap":"^3.13.0","react":"^19.2.0","react-dom":"^19.2.0","react-router-dom":"^7.9.6","three":"^0.181.2"},
+  "devDependencies":{"@vitejs/plugin-react":"^5.1.1","vite":"^7.3.8"}
+}
