@@ -1,0 +1,10 @@
+{
+  "name": "day-097-mira-lenz",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "python3 -m http.server 4197 --directory ../../../..",
+    "build": "node scripts/verify.mjs"
+  }
+}
