@@ -84,21 +84,116 @@ function Layout({ children }) {
 
 function CharacterHero() {
   const stage = useRef(null)
-  const video = useRef(null)
+  const scrubVideo = useRef(null)
+  const idleVideo = useRef(null)
   const [sound, setSound] = useState(false)
-  const [hello, setHello] = useState(false)
   useEffect(() => {
-    const el = stage.current
-    let px = 0, py = 0, tx = 0, ty = 0, raf
-    const move = (e) => { const r = el.getBoundingClientRect(); tx = ((e.clientX - r.left) / r.width - .5) * 18; ty = ((e.clientY - r.top) / r.height - .5) * 12 }
-    const animate = () => { px += (tx - px) * .08; py += (ty - py) * .08; el.style.setProperty('--rx', `${-py}deg`); el.style.setProperty('--ry', `${px}deg`); raf = requestAnimationFrame(animate) }
-    el.addEventListener('pointermove', move); el.addEventListener('pointerleave', () => { tx = 0; ty = 0 }); animate()
-    const timer = setTimeout(() => setHello(true), 4000)
-    return () => { el.removeEventListener('pointermove', move); cancelAnimationFrame(raf); clearTimeout(timer) }
+    const main = scrubVideo.current
+    const idle = idleVideo.current
+    const media = stage.current?.querySelector('.character-media')
+    if (!main || !idle || !media) return
+
+    const clamp = value => Math.max(0, Math.min(1, value))
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
+    let target = .5
+    let current = .5
+    let ready = false
+    let raf = 0
+    let idleTimer = 0
+    let lastFrame = performance.now()
+
+    const restProgress = () => main.duration && isFinite(main.duration)
+      ? clamp(2 / Math.max(.05, main.duration - .04))
+      : .5
+    const mapPointer = clientX => {
+      const x = clamp(clientX / Math.max(1, innerWidth))
+      const rest = restProgress()
+      return x < .5 ? (x / .5) * rest : rest + ((x - .5) / .5) * (1 - rest)
+    }
+    const seek = progress => {
+      if (!ready || main.seeking || !main.duration || !isFinite(main.duration)) return
+      const time = clamp(progress) * Math.max(0, main.duration - .04) + .0015
+      if (Math.abs(main.currentTime - time) > 1 / 90) main.currentTime = time
+    }
+    const stopIdle = () => {
+      media.classList.remove('is-idle')
+      idle.pause()
+      try { idle.currentTime = 0 } catch {}
+    }
+    const scheduleIdle = (delay = 4000) => {
+      clearTimeout(idleTimer)
+      if (reducedMotion) return
+      idleTimer = setTimeout(() => {
+        target = restProgress()
+        try { idle.currentTime = 0 } catch {}
+        const playing = idle.play()
+        if (playing?.catch) playing.catch(() => {})
+        media.classList.add('is-idle')
+      }, delay)
+    }
+    const move = event => {
+      if (event.pointerType === 'touch') return
+      stopIdle()
+      target = mapPointer(event.clientX)
+      scheduleIdle()
+    }
+    const touchMove = event => {
+      const touch = event.touches?.[0]
+      if (!touch) return
+      stopIdle()
+      target = mapPointer(touch.clientX)
+      scheduleIdle()
+    }
+    const leavePage = event => {
+      if (event.relatedTarget === null) target = restProgress()
+    }
+    const resetOnBlur = () => { target = restProgress() }
+    const loaded = () => {
+      main.pause()
+      ready = true
+      current = target = restProgress()
+      seek(current)
+      media.classList.add('is-ready')
+      scheduleIdle()
+    }
+    const idleEnded = () => {
+      media.classList.remove('is-idle')
+      scheduleIdle(12000)
+    }
+    const animate = time => {
+      const dt = Math.min(.1, Math.max(1 / 120, (time - lastFrame) / 1000))
+      lastFrame = time
+      const smoothing = 1 - Math.pow(.47, dt * 60)
+      current += (target - current) * smoothing
+      if (Math.abs(target - current) < .0008) current = target
+      seek(current)
+      raf = requestAnimationFrame(animate)
+    }
+
+    main.addEventListener('loadeddata', loaded)
+    idle.addEventListener('ended', idleEnded)
+    addEventListener('pointermove', move, { passive: true })
+    addEventListener('touchmove', touchMove, { passive: true })
+    document.addEventListener('mouseout', leavePage)
+    addEventListener('blur', resetOnBlur)
+    if (main.readyState >= 2) loaded()
+    raf = requestAnimationFrame(animate)
+
+    return () => {
+      clearTimeout(idleTimer)
+      cancelAnimationFrame(raf)
+      main.removeEventListener('loadeddata', loaded)
+      idle.removeEventListener('ended', idleEnded)
+      removeEventListener('pointermove', move)
+      removeEventListener('touchmove', touchMove)
+      document.removeEventListener('mouseout', leavePage)
+      removeEventListener('blur', resetOnBlur)
+      idle.pause()
+    }
   }, [])
-  useEffect(() => { if (!video.current) return; video.current.src = `${A}${hello ? 'fuzz-hello.mp4' : 'fuzz-idle.mp4'}`; video.current.muted = !sound; video.current.play().catch(()=>{}) }, [hello, sound])
+  useEffect(() => { if (idleVideo.current) idleVideo.current.muted = !sound }, [sound])
   return <section className="hero">
-    <div ref={stage} className="character-stage"><video ref={video} playsInline autoPlay loop={!hello} muted={!sound} poster={`${A}fuzz-hero.avif`} onEnded={() => setHello(false)}/></div>
+    <div ref={stage} className="character-stage" aria-label="Fuzz, a cartoon character with big curly hair, who turns his head to look around"><div className="character-media"><img src={`${A}fuzz-hero.avif`} alt="" aria-hidden="true"/><video ref={scrubVideo} src={`${A}fuzz-hello.mp4`} playsInline muted preload="auto" aria-hidden="true"/><video ref={idleVideo} className="character-idle" src={`${A}fuzz-idle.mp4`} playsInline muted={!sound} preload="auto" aria-hidden="true"/></div></div>
     <div className="hero-left"><div className="eyebrow"><span></span>SAY HI. HE’S WATCHING. <button onClick={() => setSound(!sound)}>{sound ? '◉ SOUND ON' : '⌁ SOUND OFF'}</button></div><h1>BRANDS THAT<br/>TURN HEADS.</h1></div>
     <div className="hero-copy"><p>Fuzz is a small creative studio making brand identities, websites and characters with a little too much personality.</p><Link className="pill pill--light" to="/contact">START A PROJECT <b>↗</b></Link></div>
   </section>
