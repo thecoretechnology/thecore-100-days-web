@@ -11,6 +11,8 @@ const routes = [
 
 rmSync(resolve(root, 'build'), { recursive: true, force: true })
 cpSync(resolve(root, 'dist/build'), resolve(root, 'build'), { recursive: true })
+rmSync(resolve(root, 'assets'), { recursive: true, force: true })
+cpSync(resolve(root, 'dist/assets'), resolve(root, 'assets'), { recursive: true })
 copyFileSync(resolve(root, 'dist/index.html'), resolve(root, 'index.html'))
 copyFileSync(resolve(root, 'dist/index.html'), resolve(root, '404.html'))
 for (const route of routes) {
