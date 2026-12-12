@@ -94,7 +94,7 @@ function Header() {
 }
 
 function Hero() {
-  return <section className="hero" id="top">
+  return <section className="hero" id="top" style={{'--hero-bg': `url("${asset('hero-bg.avif')}")`}}>
     <div className="hero-copy reveal">
       <p className="eyebrow">Smash burgers from five kitchens in town</p>
       <h1><span>Burgers under</span><span className="accent">pressure.</span></h1>
@@ -149,7 +149,7 @@ function MenuSection() {
   return <section className="menu-section section-pad" id="menu">
     <SectionTitle eyebrow="The menu">Choose from nine burgers.</SectionTitle>
     <div className="menu-tabs" role="tablist">{Object.keys(menu).map(cat=><button role="tab" aria-selected={category===cat} className={category===cat?'active':''} key={cat} onClick={()=>setCategory(cat)}>{cat}</button>)}</div>
-    <div className="menu-grid" key={category}>{menu[category].map(([name,price,desc,img,badge],i)=><article className="menu-card reveal" key={name}>
+    <div className="menu-grid" key={category}>{menu[category].map(([name,price,desc,img,badge],i)=><article className="menu-card" key={name}>
       <div className="card-meta"><span>{String(i+1).padStart(2,'0')}</span>{badge&&<em>{badge}</em>}<b>{price}</b></div>
       <div className="menu-image"><img src={img} alt={name} loading="lazy" /></div>
       <h3>{name}</h3><p>{desc}</p>

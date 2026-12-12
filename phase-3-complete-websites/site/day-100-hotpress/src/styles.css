@@ -32,7 +32,7 @@ h2{font-size:clamp(50px,5.2vw,76px);line-height:.9;margin:0;max-width:800px}
 .menu-toggle,.mobile-menu{display:none}
 
 .hero{height:940px;min-height:720px;position:relative;padding-top:142px;overflow:hidden;background:radial-gradient(circle at 50% 58%,#272829 0,#121315 39%,#0b0c0e 67%)}
-.hero:after{content:'';position:absolute;inset:52% 0 0;background-image:url('/thecore-100-days-web/phase-3-complete-websites/site/day-100-hotpress/assets/hero-bg.avif');background-size:cover;background-position:center top;opacity:.22;mix-blend-mode:screen}
+.hero:after{content:'';position:absolute;inset:52% 0 0;background-image:var(--hero-bg);background-size:cover;background-position:center top;opacity:.22;mix-blend-mode:screen}
 .hero-copy{position:relative;z-index:5;text-align:center;width:min(1120px,94vw);margin:auto}
 .hero h1{font-size:clamp(68px,7.4vw,106px);line-height:.86;margin:0 auto 31px;display:flex;flex-direction:column;align-items:center}
 .hero h1 .accent{color:var(--yellow)}
@@ -114,3 +114,6 @@ h2{font-size:clamp(50px,5.2vw,76px);line-height:.9;margin:0;max-width:800px}
 }
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal,.hero-burger,.ticker>div{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+.order-copy .action--dark{color:var(--ink);border-color:rgba(11,12,14,.55)}
+@media (max-width:900px){.header{backdrop-filter:none}}
