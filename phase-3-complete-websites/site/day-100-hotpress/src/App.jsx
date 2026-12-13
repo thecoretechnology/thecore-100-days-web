@@ -73,22 +73,24 @@ function Logo() {
   return <span className="logo"><span className="press-icon"><i/><i/><i/></span><b>HOTPRESS</b></span>
 }
 
-function ArrowButton({ children, href = '#menu', dark = false }) {
-  return <a className={`action ${dark ? 'action--dark' : ''}`} href={href}>{children}<span>↗</span></a>
+function ArrowButton({ children, href = '#menu', dark = false, onClick }) {
+  const content = <>{children}<span>↗</span></>
+  if (onClick) return <button type="button" className={`action ${dark ? 'action--dark' : ''}`} onClick={onClick}>{content}</button>
+  return <a className={`action ${dark ? 'action--dark' : ''}`} href={href}>{content}</a>
 }
 
-function Header() {
+function Header({ cartCount, onCartOpen }) {
   const [open, setOpen] = useState(false)
   useEffect(() => { document.body.classList.toggle('menu-open', open); return () => document.body.classList.remove('menu-open') }, [open])
   const links = [['Menu','#menu'],['The press','#press'],['Locations','#locations'],['Guests','#guests'],['Questions','#questions']]
   return <header className="header">
     <a href="#top" aria-label="Hotpress, home"><Logo /></a>
     <nav className="desktop-nav">{links.map(([label,href]) => <a key={label} href={href}>{label}</a>)}</nav>
-    <ArrowButton href="#order">Order online</ArrowButton>
+    <div className="header-tools"><ArrowButton onClick={onCartOpen}>Order online</ArrowButton><button className="cart-trigger" type="button" onClick={onCartOpen} aria-label={`Open cart with ${cartCount} items`}><span>Cart</span><b>{cartCount}</b></button></div>
     <button className={`menu-toggle ${open ? 'is-open' : ''}`} aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}><span/><span/></button>
     <div className={`mobile-menu ${open ? 'is-open' : ''}`}>
       {links.map(([label,href]) => <a key={label} href={href} onClick={() => setOpen(false)}>{label}</a>)}
-      <ArrowButton href="#order">Order online</ArrowButton>
+      <ArrowButton onClick={() => { setOpen(false); onCartOpen() }}>Order online</ArrowButton>
     </div>
   </header>
 }
@@ -144,7 +146,7 @@ function SectionTitle({ eyebrow, children }) {
   return <div className="section-title reveal"><p className="eyebrow">{eyebrow}</p><h2>{children}</h2></div>
 }
 
-function MenuSection() {
+function MenuSection({ onAdd }) {
   const [category, setCategory] = useState('Burgers')
   return <section className="menu-section section-pad" id="menu">
     <SectionTitle eyebrow="The menu">Choose from nine burgers.</SectionTitle>
@@ -152,12 +154,12 @@ function MenuSection() {
     <div className="menu-grid" key={category}>{menu[category].map(([name,price,desc,img,badge],i)=><article className="menu-card" key={name}>
       <div className="card-meta"><span>{String(i+1).padStart(2,'0')}</span>{badge&&<em>{badge}</em>}<b>{price}</b></div>
       <div className="menu-image"><img src={img} alt={name} loading="lazy" /></div>
-      <h3>{name}</h3><p>{desc}</p>
+      <h3>{name}</h3><p>{desc}</p><button className="add-cart" type="button" onClick={()=>onAdd({id:`${category}-${name}`,name,price:Number(price.slice(1)),image:img,detail:category})}>Add to cart <span>+</span></button>
     </article>)}</div>
   </section>
 }
 
-function TraySection() {
+function TraySection({ onAdd }) {
   const [selected, setSelected] = useState(1)
   const chosen = burgers[selected]
   const price = `$${(parseFloat(chosen[1].slice(1)) + 7).toFixed(2)}`
@@ -167,7 +169,7 @@ function TraySection() {
       <figure><img src={chosen[3]} alt={chosen[0]} /></figure><b>+</b><figure><img src={asset('fries.avif')} alt="Fries" /></figure><b>+</b><figure className="shake-cup" aria-label="Shake"><span>SHAKE</span></figure>
     </div>
     <div className="tray-controls" role="group" aria-label="Choose your burger">{burgers.map((b,i)=><button key={b[0]} aria-pressed={selected===i} onClick={()=>setSelected(i)}>{b[0].replace('The ','')}</button>)}</div>
-    <div className="tray-order"><p><strong>{chosen[0]}</strong><span>with fries and a shake of your choice</span></p><b>{price}</b><ArrowButton href="#order">Order this tray</ArrowButton></div>
+    <div className="tray-order"><p><strong>{chosen[0]}</strong><span>with fries and a shake of your choice</span></p><b>{price}</b><ArrowButton onClick={()=>onAdd({id:`tray-${chosen[0]}`,name:`${chosen[0]} Tray`,price:Number(price.slice(1)),image:chosen[3],detail:'Burger, fries and shake'})}>Add tray to cart</ArrowButton></div>
   </div></section>
 }
 
@@ -205,11 +207,65 @@ function Questions() {
   </section>
 }
 
-function OrderCTA() {
+function OrderCTA({ onCartOpen }) {
   return <section className="order-section section-pad" id="order"><div className="order-card">
-    <div className="order-copy"><p className="eyebrow">Order hotpress</p><h2>Hungry?<br/>Press here.</h2><p>Order online and we bring it to your door, or come by any of our five kitchens.</p><div><ArrowButton href="#menu" dark>Order online</ArrowButton><a href="#locations">Find a kitchen ↗</a></div></div>
+    <div className="order-copy"><p className="eyebrow">Order hotpress</p><h2>Hungry?<br/>Press here.</h2><p>Order online and we bring it to your door, or come by any of our five kitchens.</p><div><ArrowButton onClick={onCartOpen} dark>Order online</ArrowButton><a href="#locations">Find a kitchen ↗</a></div></div>
     <img src={asset('cta.avif')} alt="A double smash burger with fries in an open black Hotpress box" loading="lazy" />
   </div><div className="order-options">{[['Pickup','Order online, collect at the counter.'],['Delivery','Straight to your door, still hot.'],['Dine in','Walk in. No booking needed.']].map(([a,b])=><div key={a}><span>↗</span><strong>{a}</strong><p>{b}</p></div>)}</div></section>
+}
+
+function CartDrawer({ open, items, onClose, onQuantity, onRemove, onClear }) {
+  const [step,setStep] = useState('cart')
+  const [orderNumber,setOrderNumber] = useState('')
+  const count = items.reduce((sum,item)=>sum+item.qty,0)
+  const subtotal = items.reduce((sum,item)=>sum+item.price*item.qty,0)
+  const delivery = subtotal > 0 ? 3.5 : 0
+  const total = subtotal + delivery
+
+  useEffect(() => {
+    document.body.classList.toggle('cart-open', open)
+    const onKey = event => event.key === 'Escape' && closeDrawer()
+    addEventListener('keydown', onKey)
+    return () => { document.body.classList.remove('cart-open'); removeEventListener('keydown', onKey) }
+  })
+
+  const closeDrawer = () => { setStep('cart'); onClose() }
+  const placeOrder = event => {
+    event.preventDefault()
+    setOrderNumber(`HP${Date.now().toString().slice(-6)}`)
+    setStep('success')
+    onClear()
+  }
+
+  return <div className={`cart-layer ${open?'open':''}`} aria-hidden={!open}>
+    <button className="cart-scrim" type="button" aria-label="Close cart" onClick={closeDrawer}/>
+    <aside className="cart-drawer" role="dialog" aria-modal="true" aria-label="Your order">
+      <div className="cart-head"><div><p className="eyebrow">Hotpress delivery</p><h2>{step==='success'?'Order placed.':step==='checkout'?'Delivery details':'Your cart.'}</h2></div><button type="button" onClick={closeDrawer} aria-label="Close cart">×</button></div>
+
+      {step==='cart' && <>
+        <div className="cart-lines">{items.length ? items.map(item=><article className="cart-line" key={item.id}>
+          <img src={item.image} alt=""/><div><strong>{item.name}</strong><span>{item.detail}</span><button type="button" onClick={()=>onRemove(item.id)}>Remove</button></div>
+          <div className="quantity"><button type="button" aria-label={`Decrease ${item.name}`} onClick={()=>onQuantity(item.id,-1)}>−</button><span>{item.qty}</span><button type="button" aria-label={`Increase ${item.name}`} onClick={()=>onQuantity(item.id,1)}>+</button></div><b>${(item.price*item.qty).toFixed(2)}</b>
+        </article>) : <div className="empty-cart"><span>0</span><h3>Your cart is empty.</h3><p>Choose a burger, side, shake or tray to get started.</p><a href="#menu" onClick={closeDrawer}>Browse the menu</a></div>}</div>
+        {!!items.length && <div className="cart-summary"><p><span>Subtotal ({count} items)</span><b>${subtotal.toFixed(2)}</b></p><p><span>Delivery</span><b>${delivery.toFixed(2)}</b></p><p className="total"><span>Total</span><b>${total.toFixed(2)}</b></p><button className="checkout-button" type="button" onClick={()=>setStep('checkout')}>Continue to delivery <span>→</span></button></div>}
+      </>}
+
+      {step==='checkout' && <form className="checkout-form" onSubmit={placeOrder}>
+        <button className="back-cart" type="button" onClick={()=>setStep('cart')}>← Back to cart</button>
+        <div className="field-row"><label>First name<input name="firstName" autoComplete="given-name" required /></label><label>Last name<input name="lastName" autoComplete="family-name" required /></label></div>
+        <label>Email address<input type="email" name="email" autoComplete="email" required /></label>
+        <label>Phone number<input type="tel" name="phone" autoComplete="tel" required pattern="[0-9+() -]{7,}" /></label>
+        <label>Delivery address<input name="address" autoComplete="street-address" required /></label>
+        <div className="field-row"><label>City<input name="city" autoComplete="address-level2" required /></label><label>Postcode<input name="postcode" autoComplete="postal-code" required /></label></div>
+        <label>Delivery note <span>(optional)</span><textarea name="notes" rows="3" placeholder="Door code, landmarks or allergies" /></label>
+        <div className="checkout-total"><span>Total to pay on delivery</span><b>${total.toFixed(2)}</b></div>
+        <button className="checkout-button" type="submit">Place order <span>→</span></button>
+        <small>No payment is collected on this demo. Your order details stay in this browser.</small>
+      </form>}
+
+      {step==='success' && <div className="order-success"><div className="success-mark">✓</div><p className="eyebrow">Order #{orderNumber}</p><h3>Your order has been placed.</h3><p>The kitchen has your order. We’ll prepare it now and send delivery updates to the contact details you provided.</p><div><span>Estimated delivery</span><strong>25–35 minutes</strong></div><button className="checkout-button" type="button" onClick={closeDrawer}>Done</button></div>}
+    </aside>
+  </div>
 }
 
 function Footer() {
@@ -223,10 +279,30 @@ function Footer() {
 }
 
 export default function App() {
+  const [cart,setCart] = useState(() => {
+    try { return JSON.parse(localStorage.getItem('hotpress-cart') || '[]') } catch { return [] }
+  })
+  const [cartOpen,setCartOpen] = useState(false)
+  const [toast,setToast] = useState('')
+  const toastTimer = useRef(null)
+
+  useEffect(() => { localStorage.setItem('hotpress-cart', JSON.stringify(cart)) }, [cart])
+  useEffect(() => () => clearTimeout(toastTimer.current), [])
+
+  const addToCart = product => {
+    setCart(current => current.some(item=>item.id===product.id) ? current.map(item=>item.id===product.id ? {...item,qty:item.qty+1} : item) : [...current,{...product,qty:1}])
+    setToast(`${product.name} added to cart`)
+    clearTimeout(toastTimer.current)
+    toastTimer.current = setTimeout(()=>setToast(''),2200)
+  }
+  const updateQuantity = (id,delta) => setCart(current=>current.map(item=>item.id===id?{...item,qty:item.qty+delta}:item).filter(item=>item.qty>0))
+  const removeItem = id => setCart(current=>current.filter(item=>item.id!==id))
+  const cartCount = cart.reduce((sum,item)=>sum+item.qty,0)
+
   useEffect(() => {
     const els = document.querySelectorAll('.reveal')
     const observer = new IntersectionObserver(entries => entries.forEach(e => e.isIntersecting && e.target.classList.add('visible')), {threshold:.1})
     els.forEach(el=>observer.observe(el)); return ()=>observer.disconnect()
   }, [])
-  return <><Header/><main><Hero/><PressSection/><MenuSection/><TraySection/><Locations/><Reviews/><Questions/><OrderCTA/></main><Footer/></>
+  return <><Header cartCount={cartCount} onCartOpen={()=>setCartOpen(true)}/><main><Hero/><PressSection/><MenuSection onAdd={addToCart}/><TraySection onAdd={addToCart}/><Locations/><Reviews/><Questions/><OrderCTA onCartOpen={()=>setCartOpen(true)}/></main><Footer/><CartDrawer open={cartOpen} items={cart} onClose={()=>setCartOpen(false)} onQuantity={updateQuantity} onRemove={removeItem} onClear={()=>setCart([])}/><div className={`cart-toast ${toast?'show':''}`} role="status">{toast}<button type="button" onClick={()=>setCartOpen(true)}>View cart</button></div></>
 }
