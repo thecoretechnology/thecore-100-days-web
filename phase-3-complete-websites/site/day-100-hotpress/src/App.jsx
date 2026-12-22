@@ -70,7 +70,7 @@ const faqs = [
 ]
 
 function Logo() {
-  return <span className="logo"><span className="press-icon"><i/><i/><i/></span><b>HOTPRESS</b></span>
+  return <span className="logo"><span className="press-icon"><i/><i/><i/></span><b>OVENZA</b></span>
 }
 
 function ArrowButton({ children, href = '#menu', dark = false, onClick }) {
@@ -84,7 +84,7 @@ function Header({ cartCount, onCartOpen }) {
   useEffect(() => { document.body.classList.toggle('menu-open', open); return () => document.body.classList.remove('menu-open') }, [open])
   const links = [['Menu','#menu'],['The press','#press'],['Locations','#locations'],['Guests','#guests'],['Questions','#questions']]
   return <header className="header">
-    <a href="#top" aria-label="Hotpress, home"><Logo /></a>
+    <a href="#top" aria-label="Ovenza, home"><Logo /></a>
     <nav className="desktop-nav">{links.map(([label,href]) => <a key={label} href={href}>{label}</a>)}</nav>
     <div className="header-tools"><ArrowButton onClick={onCartOpen}>Order online</ArrowButton><button className="cart-trigger" type="button" onClick={onCartOpen} aria-label={`Open cart with ${cartCount} items`}><span>Cart</span><b>{cartCount}</b></button></div>
     <button className={`menu-toggle ${open ? 'is-open' : ''}`} aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}><span/><span/></button>
@@ -186,7 +186,7 @@ function Locations() {
   return <section className="section-pad carousel-section" id="locations">
     <div className="carousel-head"><SectionTitle eyebrow="Around town">We press in five kitchens.</SectionTitle><div className="stat"><strong>5</strong><span>kitchens across town<br/>open every day, Oldtown until 2 am</span></div></div>
     <Slider type="kitchens" items={locations.map(([name,status,address,hours,seats,img])=><article className="location-card" key={name}>
-      <img src={asset(img)} alt={`Hotpress ${name} at dusk`} loading="lazy" />
+      <img src={asset(img)} alt={`Ovenza ${name} at dusk`} loading="lazy" />
       <div className="location-body"><p className="eyebrow">{status}</p><h3>{name}</h3><dl><div><dt>Address</dt><dd>{address}</dd></div><div><dt>Daily</dt><dd>{hours}</dd></div><div><dt>Seats</dt><dd>{seats}</dd></div></dl><a href="https://www.google.com/maps" target="_blank" rel="noreferrer">Get directions <span>↗</span></a></div>
     </article>)} />
   </section>
@@ -195,22 +195,22 @@ function Locations() {
 function Reviews() {
   return <section className="section-pad carousel-section" id="guests">
     <div className="carousel-head"><SectionTitle eyebrow="Our guests">Most come back in a week.</SectionTitle><div className="stat"><strong>4.9</strong><span>from 2,140<br/>guest reviews</span></div></div>
-    <Slider type="reviews" items={reviews.map(([quote,img],i)=><figure className="review-card" key={quote}><img src={asset(img)} alt={`Hotpress guest ${i+1}`} loading="lazy"/><figcaption><span>★★★★★</span><blockquote>{quote}</blockquote></figcaption></figure>)} />
+    <Slider type="reviews" items={reviews.map(([quote,img],i)=><figure className="review-card" key={quote}><img src={asset(img)} alt={`Ovenza guest ${i+1}`} loading="lazy"/><figcaption><span>★★★★★</span><blockquote>{quote}</blockquote></figcaption></figure>)} />
   </section>
 }
 
 function Questions() {
   const [open,setOpen]=useState(0)
   return <section className="questions section-pad" id="questions">
-    <div className="questions-intro"><SectionTitle eyebrow="Questions">What guests ask us most.</SectionTitle><p>Anything else? The team at every counter is happy to help, and so is our inbox.</p><a href="mailto:hello@hotpress.example">Write to us ↗</a></div>
+    <div className="questions-intro"><SectionTitle eyebrow="Questions">What guests ask us most.</SectionTitle><p>Anything else? The team at every counter is happy to help, and so is our inbox.</p><a href="mailto:hello@ovenza.example">Write to us ↗</a></div>
     <div className="accordion">{faqs.map(([q,a],i)=><div className={`faq ${open===i?'open':''}`} key={q}><button aria-expanded={open===i} onClick={()=>setOpen(open===i?-1:i)}><span>{q}</span><i>{open===i?'−':'+'}</i></button><div className="answer"><p>{a}</p></div></div>)}</div>
   </section>
 }
 
 function OrderCTA({ onCartOpen }) {
   return <section className="order-section section-pad" id="order"><div className="order-card">
-    <div className="order-copy"><p className="eyebrow">Order hotpress</p><h2>Hungry?<br/>Press here.</h2><p>Order online and we bring it to your door, or come by any of our five kitchens.</p><div><ArrowButton onClick={onCartOpen} dark>Order online</ArrowButton><a href="#locations">Find a kitchen ↗</a></div></div>
-    <img src={asset('cta.avif')} alt="A double smash burger with fries in an open black Hotpress box" loading="lazy" />
+    <div className="order-copy"><p className="eyebrow">Order Ovenza</p><h2>Hungry?<br/>Press here.</h2><p>Order online and we bring it to your door, or come by any of our five kitchens.</p><div><ArrowButton onClick={onCartOpen} dark>Order online</ArrowButton><a href="#locations">Find a kitchen ↗</a></div></div>
+    <img src={asset('cta.avif')} alt="A double smash burger with fries in an open black Ovenza box" loading="lazy" />
   </div><div className="order-options">{[['Pickup','Order online, collect at the counter.'],['Delivery','Straight to your door, still hot.'],['Dine in','Walk in. No booking needed.']].map(([a,b])=><div key={a}><span>↗</span><strong>{a}</strong><p>{b}</p></div>)}</div></section>
 }
 
@@ -240,7 +240,7 @@ function CartDrawer({ open, items, onClose, onQuantity, onRemove, onClear }) {
   return <div className={`cart-layer ${open?'open':''}`} aria-hidden={!open}>
     <button className="cart-scrim" type="button" aria-label="Close cart" onClick={closeDrawer}/>
     <aside className="cart-drawer" role="dialog" aria-modal="true" aria-label="Your order">
-      <div className="cart-head"><div><p className="eyebrow">Hotpress delivery</p><h2>{step==='success'?'Order placed.':step==='checkout'?'Delivery details':'Your cart.'}</h2></div><button type="button" onClick={closeDrawer} aria-label="Close cart">×</button></div>
+      <div className="cart-head"><div><p className="eyebrow">Ovenza delivery</p><h2>{step==='success'?'Order placed.':step==='checkout'?'Delivery details':'Your cart.'}</h2></div><button type="button" onClick={closeDrawer} aria-label="Close cart">×</button></div>
 
       {step==='cart' && <>
         <div className="cart-lines">{items.length ? items.map(item=><article className="cart-line" key={item.id}>
@@ -269,13 +269,13 @@ function CartDrawer({ open, items, onClose, onQuantity, onRemove, onClear }) {
 }
 
 function Footer() {
-  return <footer className="footer"><div className="footer-word">H<span className="bun">O</span>TPRESS</div><div className="footer-grid">
+  return <footer className="footer"><div className="footer-word"><span className="bun">O</span>VENZA</div><div className="footer-grid">
     <div><Logo/><p>Smash burgers pressed one at a time in five kitchens across town.</p><div className="socials"><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">Facebook</a></div></div>
     <div><h4>Menu</h4><a href="#menu">Burgers</a><a href="#menu">Sides and dips</a><a href="#menu">Shakes</a></div>
     <div><h4>Visit</h4><a href="#locations">Dockside</a><a href="#locations">Northgate</a><a href="#locations">All five locations</a></div>
-    <div><h4>Company</h4><a href="#press">The press</a><a href="mailto:hello@hotpress.example">Catering</a><a href="mailto:hello@hotpress.example">Work with us</a></div>
-    <div><h4>Contact</h4><a href="tel:0205550142">020 555 0142</a><a href="mailto:hello@hotpress.example">Write to us</a><a href="#locations">Hours by location</a></div>
-  </div><div className="footer-bottom"><span>© 2026 Hotpress Burger Company</span><span><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Imprint</a></span></div></footer>
+    <div><h4>Company</h4><a href="#press">The press</a><a href="mailto:hello@ovenza.example">Catering</a><a href="mailto:hello@ovenza.example">Work with us</a></div>
+    <div><h4>Contact</h4><a href="tel:0205550142">020 555 0142</a><a href="mailto:hello@ovenza.example">Write to us</a><a href="#locations">Hours by location</a></div>
+  </div><div className="footer-bottom"><span>© 2026 Ovenza Burger Company</span><span><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Imprint</a></span></div></footer>
 }
 
 export default function App() {
