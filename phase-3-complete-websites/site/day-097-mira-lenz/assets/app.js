@@ -52,8 +52,13 @@ toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expand
 if(page==='home'){
  const loader=document.querySelector('.loader'), counter=loader.querySelector('b'); let n=0;
  const tick=()=>{n=Math.min(100,n+Math.ceil((100-n)/5));counter.textContent=n;if(n<100)setTimeout(tick,35);else setTimeout(()=>loader.classList.add('done'),240)};tick();
- const buttons=[...document.querySelectorAll('.work-list button')], art=document.querySelector('.work-art img');
- buttons.forEach(b=>b.addEventListener('mouseenter',()=>{const p=projects[b.dataset.project];buttons.forEach(x=>x.classList.remove('active'));b.classList.add('active');art.classList.add('switching');setTimeout(()=>{art.src=A+p.img;art.alt=p.title;art.classList.remove('switching')},170)}));buttons[0].classList.add('active');
+ const buttons=[...document.querySelectorAll('.work-list button')], art=document.querySelector('.work-art img'), workStage=document.querySelector('.work-stage');
+ let currentProject=0, imageTimer, wheelTimer, wheelGestureActive=false;
+ const showProject=index=>{const button=buttons[index],p=projects[button.dataset.project];currentProject=index;buttons.forEach(x=>x.classList.remove('active'));button.classList.add('active');art.classList.add('switching');clearTimeout(imageTimer);imageTimer=setTimeout(()=>{art.src=A+p.img;art.alt=p.title;art.classList.remove('switching')},170)};
+ const alignStageToProject=index=>{const range=workStage.offsetHeight-innerHeight;if(range<=0)return;const root=document.documentElement,previous=root.style.scrollBehavior;root.style.scrollBehavior='auto';scrollTo(0,workStage.offsetTop+(range*index/(buttons.length-1)));requestAnimationFrame(()=>{root.style.scrollBehavior=previous})};
+ buttons.forEach((button,index)=>button.addEventListener('mouseenter',()=>showProject(index)));
+ buttons[0].classList.add('active');
+ addEventListener('wheel',event=>{clearTimeout(wheelTimer);wheelTimer=setTimeout(()=>{wheelGestureActive=false},180);const bounds=workStage.getBoundingClientRect(),delta=event.deltaY;if(bounds.top>1||bounds.bottom<innerHeight-1||Math.abs(delta)<2)return;const next=currentProject+(delta>0?1:-1);if(next<0||next>=buttons.length)return;event.preventDefault();if(wheelGestureActive)return;wheelGestureActive=true;showProject(next);alignStageToProject(next)},{passive:false});
 }
 
 document.querySelectorAll('.reveal,section:not(.home-hero):not(.work-stage)').forEach(el=>{const io=new IntersectionObserver(([e])=>{if(e.isIntersecting){el.classList.add('visible');io.disconnect()}},{threshold:.12});io.observe(el)});
