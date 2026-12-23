@@ -1,134 +1,60 @@
 import './styles.css';
 
-const A=import.meta.env.BASE_URL+'assets/';
-const projects=[
-  ['PRODUCT','Motion Labs','The website, client portal and AI ad system for an AI-native video agency in Dubai, designed and built solo.','98eb9a7efb508455.avif'],
-  ['PRODUCT','Raven Edge','The website for a full-stack product agency, built entirely from my own WebGL and Rive components.','7f390069442f001f.avif'],
-  ['PRODUCT','The ten-day storefront','A 29-page website and store for a high-profile smartphone brand, completed in ten days.','479624555c4d7b2d.avif'],
-  ['UX RESEARCH','Art is an instinct','Intent from the caves to AI, and what designers can do about slop.','dedecd57182d6ea8.png'],
-  ['UX RESEARCH','Is your app urinally optimized?','A usable layout rule found in the strangest possible place.','3a6fdf494af590a2.png'],
-  ['PRODUCT','The job application machine','One form in, a researched and tailored resume out.','81652c41f2f1acb4.png']
+const A=import.meta.env.BASE_URL;
+const caseStudies=[
+  ['PRODUCT','Motion Labs','The website, client portal and AI ad system for an AI-native video agency in Dubai, designed and built solo.','98eb9a7efb508455.avif','motion-labs'],
+  ['PRODUCT','Raven Edge','The website for a full-stack product agency, and the first site I built entirely from my own components: WebGL, Rive and full light and dark themes.','7f390069442f001f.avif','raven-edge'],
+  ['PRODUCT','The ten-day storefront','A 29-page website and store for a high-profile smartphone brand in 10 days, plus a free Framer–Shopify plugin.','479624555c4d7b2d.avif','the-ten-day-storefront'],
+  ['UX RESEARCH','Art is an instinct','Why does art hold people who can’t make it? Intent from the caves to AI, and what designers can do about slop.','dedecd57182d6ea8.webp','art-is-an-instinct'],
+  ['UX RESEARCH','Is your app urinally optimized?','Men’s washrooms and phone tab bars both settle into slots 1, 3 and 5. I tested the theory until one useful rule was left.','3a6fdf494af590a2.webp','is-your-app-urinally-optimized'],
+  ['PRODUCT','The job application machine','One form in, a researched and tailored resume out. An n8n workflow that researches, scores itself and retries.','81652c41f2f1acb4.webp','the-job-application-machine'],
+  ['PRODUCT','This portfolio','A Japanese handscroll rebuilt after two years of Framer, Rive and interaction design practice.','a27610eb686ae976.avif','this-portfolio']
 ];
-const tools=['Framer','Figma','Claude','ChatGPT','Shopify','Miro','Notion','Maze','Analytics','Webflow','Lottie','n8n'];
-const skills=['Interaction Design','Collaboration','Prototyping','Data-informed Design','Design Systems','Wireframing','AI Art Direction','User Testing','Brand Design','E-commerce Design','Workflow Automation','Framer Development','Web Development','Micro-interactions','User Research','UX Writing','Motion Design','Prompt Engineering','Product Design','Problem-Solving'];
+const aiCards=[
+  ['Generative AI','3a6fdf494af590a2.webp',['Blog thumbnails and ads for Motion Labs','A rulebook that keeps every AI image on brand','Every ink painting on this portfolio']],
+  ['Research AI','dedecd57182d6ea8.webp',['Gathers research sources for UX studies','A theory tested until one useful rule was left','Researches each company before writing a resume']],
+  ['Production AI','81652c41f2f1acb4.webp',['A complete client portal and CRM, built inside Framer','60+ code and smart components','An Android finance app and a Shopify plugin']]
+];
+const tools=[['Framer','bcede8832e8306e0.avif'],['Figma','c6b26c4276ec25ee.avif'],['Claude','6f376153981830e9.avif'],['ChatGPT','2cceb88e906ceb57.avif'],['Shopify','ed6e50ec043cc9d9.avif'],['Miro','7ecad66793d4ad23.avif'],['Notion','3ec0502e25f29440.avif'],['Maze','db7ab039d29ffe9b.avif'],['Google Analytics','09eeb57d1e8a5e5b.avif'],['Webflow','2c3c42bfcc28ad65.avif'],['Lottie','83f5f457c7e3a612.webp'],['n8n','0cb818e1ae1dffbb.avif']];
+const skills=['Interaction Design','Framer Development','Prototyping','Web Development','Responsive Design','User Research','UX Writing','User Testing','Design Thinking','Wireframing','Design Systems','Product Design','Brand Design','Motion Design','Micro-interactions','AI Art Direction','Prompt Engineering','Workflow Automation','Data-informed Design','E-commerce Design','Collaboration','Problem-Solving'];
+const sideProjects=[
+  ['Finance app','43e486a65d86e57f.avif','I built an Android app with one number on the home screen: how much I can spend right now. It updates from bank SMS and keeps the data on my phone.'],
+  ['The Future Jobs','3571b17b36ccc298.avif','A Studio Ghibli-inspired refresh with painted skies, drifting clouds and interactions that answer when you move, hover or scroll.'],
+  ['Framer template','df43f60869414bf2.avif','A complete website template where scrolling drives a camera through a dark hall of classical statues.']
+];
+const keyImages=['27698660b35718cc.avif','150cca6df509b0e8.avif','6fe159bc04f17d3f.avif','12a8ad716c4e8ac1.avif','8a701b583497af23.avif','12319d8228c65af9.avif'];
+const caseLink=p=>`https://siddhantbaghel.com/case-studies/${p[4]}`;
 
 document.querySelector('#app').innerHTML=`
   <div class="cursor-ink" aria-hidden="true"></div>
-  <div class="desktop-site">
-    <div class="scroll-space" aria-hidden="true"></div>
-    <div class="handscroll-viewport">
-      <div class="paper-edge paper-edge--top"></div><div class="paper-edge paper-edge--bottom"></div>
-      <header class="scroll-nav">
-        <a href="#work">WORK</a><a href="#resume">RESUME</a><a href="#about">KNOW ME</a><a href="#contact">SET UP A MEET</a><span class="seal">鳥</span>
-      </header>
-      <div class="roller roller--left"><img src="${A}13d5886c241648a8.avif" alt=""/></div>
-      <div class="roller roller--right"><img src="${A}13d5886c241648a8.avif" alt=""/></div>
-      <main class="horizontal-track">
-        <section class="panel hero" id="about" data-panel>
-          <div class="jp-copy">デザインは心と技の架け橋<br/>美しさの中に機能性を<br/>調和の中に使いやすさ</div>
-          <div class="red-sun"></div>
-          <div class="hero-character-wrap"><img class="hero-character" src="${A}47453bb6f8adc585.avif" alt="Ink illustration of Siddhant Baghel"/><span class="snail">◌</span></div>
-          <div class="hero-copy"><span>Hellooo! I am</span><h1>SIDDHANT BAGHEL</h1><h2>A PRODUCT DESIGNER</h2><p>and a <b class="changing-word">storyteller</b></p><div class="hero-actions"><a class="brush-btn" href="#work">CASE STUDIES</a><a class="ring-btn" href="https://www.siddhantbaghel.com/" target="_blank" rel="noreferrer">RESUME</a></div></div>
-          <div class="bird bird--one"><i></i><i></i></div><div class="bird bird--two"><i></i><i></i></div>
-          <small class="scroll-hint">Scroll down →</small>
-        </section>
+  <div class="desktop-site"><div class="scroll-space" aria-hidden="true"></div><div class="handscroll-viewport">
+    <div class="paper-border paper-border--top"></div><div class="paper-border paper-border--bottom"></div>
+    <header class="scroll-nav"><a href="https://siddhantbaghel.com/case-studies">WORK</a><button class="resume-trigger">RESUME</button><a href="https://siddhantbaghel.com/about">KNOW ME</a><a href="#contact">SET UP A MEET</a></header>
+    <div class="section-progress"><span></span><b>鳥</b></div><div class="roller roller--left"><img src="${A}13d5886c241648a8.avif" alt=""/></div><div class="roller roller--right"><img src="${A}13d5886c241648a8.avif" alt=""/></div>
+    <main class="horizontal-track">
+      <section class="panel hero" id="about" data-panel="Welcome"><div class="jp-copy">デザインは心と技の架け橋<br/>美しさの中に機能性を<br/>調和の中に使いやすさ</div><img class="red-sun" src="${A}3e16850395f779d7.avif" alt=""/><div class="hero-character-wrap"><img class="hero-character" src="${A}47453bb6f8adc585.avif" alt="Ink illustration of Siddhant Baghel"/><span class="snail">※</span></div><div class="hero-copy"><span>Hellooo! I am</span><h1>SIDDHANT BAGHEL</h1><h2>A PRODUCT DESIGNER</h2><p>and a <b class="changing-word">storyteller</b></p><div class="hero-actions"><a class="brush-btn" href="https://siddhantbaghel.com/case-studies">CASE STUDIES</a><button class="ring-btn resume-trigger">RESUME</button></div></div><small class="scroll-hint">Scroll down →</small></section>
+      <section class="panel projects-panel" id="work" data-panel="Case studies"><div class="tech-intro"><h2>TECHSTACK</h2><div class="key-cloud">${keyImages.map((x,i)=>`<img src="${A+x}" style="--i:${i}" alt=""/>`).join('')}</div></div><div class="case-area"><div class="case-heading"><h2>CASE STUDIES</h2><a href="https://siddhantbaghel.com/case-studies">Click to see all ›</a></div><a class="featured-project" href="${caseLink(caseStudies[0])}"><img src="${A+caseStudies[0][3]}" alt="Motion Labs"/><div><b>PRODUCT</b><h3>Motion Labs</h3><p>${caseStudies[0][2]}</p><span>Read it</span></div></a><div class="project-index">${caseStudies.slice(1).map((p,i)=>`<a class="project-row" href="${caseLink(p)}"><img src="${A+p[3]}" alt=""/><span><b>${p[0]}</b><strong>${p[1]}</strong><em>${p[2]}</em></span><i>0${i+2}</i></a>`).join('')}</div></div></section>
+      <section class="panel desktop-note" data-panel="Desktop note"><h3>Best viewed on desktop</h3><p>Everything here works on a phone. The sideways scroll, the ink trails and the hover details were made for a bigger screen, so open it on a laptop when you can.</p></section>
+      <section class="panel ai-panel" data-panel="AI literacy"><h2>AI<br/>LITERACY</h2><div class="wood-cards">${aiCards.map(x=>`<article><img src="${A+x[1]}" alt="${x[0]}"/><h3>${x[0]}</h3><ul>${x[2].map(y=>`<li>${y}</li>`).join('')}</ul></article>`).join('')}</div></section>
+      <section class="panel tools-panel" data-panel="Toolkit"><h2>REST OF THE TOOLKIT</h2><div class="tool-grid">${tools.map(x=>`<div><img src="${A+x[1]}" alt="${x[0]}"/><b>${x[0]}</b></div>`).join('')}</div><div class="skill-pile">${skills.map((x,i)=>`<span style="--r:${-11+(i*19)%25}deg;--x:${(i%6)*112}px;--y:${Math.floor(i/6)*50}px">${x}</span>`).join('')}</div><small>Next: Testimonials →</small></section>
+      <section class="panel experience-panel" id="resume" aria-hidden="true"><div class="experience-art"><img src="${A}3fbeb6dd80df4166.avif" alt="Sumi-e ink character"/></div><div class="experience-copy"><p>EXPERIENCE</p><h2>DESIGNING,<br/>THEN BUILDING.</h2></div></section>
+      <section class="panel testimonials-panel" data-panel="Testimonials"><img class="panda-ink" src="${A}3fbeb6dd80df4166.avif" alt="Sumi-e pandas"/><h2>WHAT PEOPLE SAY</h2><div class="ink-rule"></div><div class="quotes"><blockquote><s>“It’s like the Mona Lisa being painted.”</s><em>just kidding</em><p>“Hey! The new lead complimented our site today! Good work.”</p><cite>Motion Labs</cite></blockquote><blockquote><s>“Single-handedly saved our company. Twice.”</s><em>just kidding</em><p>“Hand it over to Siddhant, he’ll handle it.”</p><cite>RavenEdge</cite></blockquote><blockquote><s>“Figma should be paying him rent.”</s><em>just kidding</em><p>“Our bounce rate decreased dramatically (80%↘).”</p><cite>Motion Labs</cite></blockquote></div><a href="https://linkedin.com/in/siddhantbaghel/">Read Recommendations on <b>LinkedIn</b></a></section>
+      <section class="panel side-projects" data-panel="Side projects"><div class="side-heading"><h2>SIDE PROJECTS</h2><p>Smaller builds and experiments, made for the fun of it.</p></div><div class="side-grid">${sideProjects.map(x=>`<a href="https://siddhantbaghel.com/case-studies"><img src="${A+x[1]}" alt="${x[0]}"/><h3>${x[0]}</h3><p>${x[2]}</p><span>Read more</span></a>`).join('')}</div></section>
+      <section class="panel brush-transition" data-panel="AI tools"><img src="${A}031a411f55ba8394.webp" alt="Ink brush"/><div class="brush-stroke"></div><h2>FLUENT IN AI TOOLS</h2><small>Next: Ask AI →</small></section>
+      <section class="panel ask-ai-panel" data-panel="Ask AI"><h2>STILL UNCONVINCED? ASK AI</h2><div class="ai-links"><a href="https://claude.ai/new" target="_blank" rel="noreferrer"><img src="${A}8227d8c197c75874.webp" alt=""/><span>Ask Claude</span></a><a href="https://chatgpt.com/" target="_blank" rel="noreferrer"><img src="${A}551358ab2d496a3c.webp" alt=""/><span>Ask ChatGPT</span></a></div><small>Next: Explore →</small></section>
+      <section class="panel explore-panel" data-panel="Explore"><div class="explore-ring" tabindex="0" role="link" aria-label="Still curious? Draw a circle to open"><canvas width="360" height="360"></canvas><b>STILL CURIOUS?</b><p>Draw a circle to Explore more !</p></div></section>
+      <section class="panel contact-panel" id="contact" data-panel="Contact"><img class="bamboo-art" src="${A}c012f90fe704518a.avif" alt="Ink bamboo"/><img class="deer-art" src="${A}bf5e562cbd36c25c.avif" alt="Ink deer"/><div class="contact-card"><img class="signature" src="${A}cc1ac30ad980e749.webp" alt="Siddhant Baghel's signature"/><h2>LET’S WORK TOGETHER</h2><form><div><input name="name" required placeholder="Your name"/><input name="email" required type="email" placeholder="Email"/></div><select required><option value="">What do you need?</option><option>Built from scratch</option><option>Update an existing project</option><option>Redesign</option></select><select required><option value="">Budget</option><option>Under $1k</option><option>$1k–$3k</option><option>$3k–$6k</option><option>$6k+</option></select><input placeholder="Current site URL (if updating or redesigning)"/><button>SEND IT</button><p class="form-success" role="status"></p></form><div class="reason-carousel"><button type="button" data-step="-1">‹</button><p>Built this portfolio in 7 days.</p><button type="button" data-step="1">›</button></div><nav><a href="https://linkedin.com/in/siddhantbaghel/">LinkedIn</a><a href="https://x.com/Framer_Core">Twitter (X)</a><a href="https://framer.com/@siddhant-baghel/">Framer</a><a href="mailto:siddhantbaghel151@gmail.com">Email</a></nav></div><small>Crafted with 🖤<br/>by Siddhant Baghel</small></section>
+    </main><div class="opening-scroll" aria-hidden="true"><div class="opening-half opening-half--left"></div><div class="opening-half opening-half--right"></div><span>Scroll down →</span></div>
+  </div></div>
+  <main class="mobile-site"><header><span>PRODUCT DESIGNER · OFFICIAL FRAMER EXPERT</span><h1>Siddhant Baghel</h1><p>I design, animate and code websites in Framer. Based in Delhi NCR, India, and open to remote roles.</p><nav><button class="resume-trigger">Résumé (PDF) →</button><a href="mailto:siddhantbaghel151@gmail.com">Email me →</a><a href="https://linkedin.com/in/siddhantbaghel/">LinkedIn →</a></nav></header><section><p>01 / CASE STUDIES</p>${caseStudies.map(p=>`<a class="mobile-project" href="${caseLink(p)}"><img src="${A+p[3]}" alt=""/><span><b>${p[0]}</b><h2>${p[1]}</h2><em>${p[2]}</em></span></a>`).join('')}</section><section><p>02 / AI LITERACY</p>${aiCards.map(x=>`<article class="mobile-ai"><img src="${A+x[1]}" alt="${x[0]}"/><div><h2>${x[0]}</h2><p>${x[2][0]}</p></div></article>`).join('')}</section><section><p>03 / REST OF THE TOOLKIT</p><div class="mobile-tools">${tools.map(x=>`<span><img src="${A+x[1]}" alt=""/>${x[0]}</span>`).join('')}</div><div class="mobile-tags">${skills.map(x=>`<span>${x}</span>`).join('')}</div></section><section><p>04 / WHAT PEOPLE SAY</p><blockquote>“Hand it over to Siddhant, he’ll handle it.”<cite>RavenEdge</cite></blockquote><blockquote>“Our bounce rate decreased dramatically.”<cite>Motion Labs</cite></blockquote></section><section><p>05 / SIDE PROJECTS</p>${sideProjects.map(x=>`<a class="mobile-project" href="https://siddhantbaghel.com/case-studies"><img src="${A+x[1]}" alt=""/><span><h2>${x[0]}</h2><em>${x[2]}</em></span></a>`).join('')}</section><section class="mobile-contact"><p>06 / CONTACT</p><h2>LET’S WORK TOGETHER</h2><a href="mailto:siddhantbaghel151@gmail.com">siddhantbaghel151@gmail.com</a></section><footer>Crafted with 🖤 by Siddhant Baghel</footer></main>
+  <dialog class="resume-modal"><button class="resume-close" aria-label="Close">×</button><p>RESUME</p><h2>Siddhant Baghel</h2><p>Product designer and Framer developer who designs, animates and builds the final experience.</p><a href="https://www.linkedin.com/in/siddhantbaghel/" target="_blank" rel="noreferrer">View full experience on LinkedIn ↗</a></dialog>`;
 
-        <section class="panel projects-panel" id="work" data-panel>
-          <div class="vertical-title">TECH STACK</div>
-          <div class="featured-project project-card">
-            <p>FEATURED PRODUCT</p><h2>MOTION LABS</h2><div class="project-image"><img src="${A}98eb9a7efb508455.avif" alt="Motion Labs project interface"/></div><span>The website, client portal and AI ad system for an AI-native video agency in Dubai.</span><a href="https://siddhantbaghel.com/case-studies/motion-labs" target="_blank" rel="noreferrer">READ THE CASE STUDY</a>
-          </div>
-          <div class="project-index"><h2>CASE STUDIES</h2>${projects.slice(1).map((p,i)=>`<a class="project-row" href="https://siddhantbaghel.com/case-studies" target="_blank" rel="noreferrer"><img src="${A+p[3]}" alt=""/><span><b>${p[0]}</b><strong>${p[1]}</strong><em>${p[2]}</em></span><i>0${i+2}</i></a>`).join('')}<a class="all-link" href="https://siddhantbaghel.com/case-studies" target="_blank" rel="noreferrer">Click to see all ›</a></div>
-        </section>
-
-        <section class="panel ai-panel" data-panel>
-          <h2>AI<br/>LITERACY</h2>
-          <div class="wood-cards">
-            ${[['Generative AI','Blog thumbnails and ads for Motion Labs','3a6fdf494af590a2.png'],['Research AI','A better research assistant for UX studies','dedecd57182d6ea8.png'],['Production AI','A complete client portal and CRM','81652c41f2f1acb4.png']].map(x=>`<article><img src="${A+x[2]}" alt="${x[0]}"/><h3>${x[0]}</h3><p>${x[1]}</p><span>Ink, image and interface systems</span></article>`).join('')}
-          </div>
-          <div class="ink-splash"></div>
-        </section>
-
-        <section class="panel tools-panel" data-panel>
-          <h2>STUFF I'M GOOD AT</h2>
-          <div class="tool-grid">${tools.map((x,i)=>`<button style="--delay:${i*.05}s"><span>${x.slice(0,2).toUpperCase()}</span><b>${x}</b></button>`).join('')}</div>
-          <div class="skill-pile">${skills.map((x,i)=>`<span style="--r:${-14+(i*17)%29}deg;--x:${(i%5)*118}px;--y:${Math.floor(i/5)*48}px">${x}</span>`).join('')}</div>
-          <small>Next: Experience →</small>
-        </section>
-
-        <section class="panel experience-panel" id="resume" data-panel>
-          <div class="experience-art"><img src="${A}3fbeb6dd80df4166.avif" alt="Sumi-e ink character"/></div>
-          <div class="experience-copy"><p>EXPERIENCE</p><h2>DESIGNING,<br/>THEN BUILDING.</h2><article><b>APR 2026 — NOW</b><h3>Motion Labs, Dubai</h3><span>Founding Product Designer</span></article><article><b>OCT 2025 — APR 2026</b><h3>RavenEdge, New Delhi</h3><span>Lead Product Design</span></article><a href="#contact">LET'S WORK TOGETHER</a></div>
-        </section>
-
-        <section class="panel testimonials-panel" data-panel>
-          <h2>WHAT PEOPLE SAY</h2><div class="ink-rule"></div>
-          <div class="quotes">
-            <blockquote><s>“It's like the Mona Lisa being painted.”</s><em>just kidding</em><p>“Hey! The new lead complimented our site today! Good work.”</p><cite>Motion Labs</cite></blockquote>
-            <blockquote><s>“Single-handedly saved our company. Twice.”</s><em>just kidding</em><p>“Hand it over to Siddhant, he’ll handle it.”</p><cite>RavenEdge</cite></blockquote>
-            <blockquote><s>“Figma should be paying him rent.”</s><em>just kidding</em><p>“Our bounce rate decreased dramatically (80%↘).”</p><cite>Motion Labs</cite></blockquote>
-          </div><a href="https://linkedin.com/in/siddhantbaghel/" target="_blank" rel="noreferrer">Read recommendations on LinkedIn</a><div class="panda-ink"></div>
-        </section>
-
-        <section class="panel side-projects" data-panel>
-          <h2>SIDE<br/>PROJECTS</h2><p>Things I made because curiosity got the better of me.</p>
-          <div class="side-grid">${[['Finance app','43e486a65d86e57f.avif'],['The Future Jobs','3571b17b36ccc298.avif'],['Framer template','df43f60869414bf2.avif']].map(x=>`<a href="https://siddhantbaghel.com/explore" target="_blank" rel="noreferrer"><img src="${A+x[1]}" alt="${x[0]}"/><b>${x[0]}</b><span>Explore project</span></a>`).join('')}</div>
-        </section>
-
-        <section class="panel explore-panel" data-panel>
-          <div class="ai-being"><img src="${A}2cd70bc683a10432.avif" alt="Sumi-e AI being illustration"/><h2>CONVINCED?<br/>ASK AI</h2></div>
-          <div class="explore-ring"><canvas width="360" height="360" aria-label="Draw a circle to explore more"></canvas><b>STILL CURIOUS?</b><p>Draw a circle to Explore more!</p></div>
-        </section>
-
-        <section class="panel contact-panel" id="contact" data-panel>
-          <img class="bamboo-art" src="${A}bf5e562cbd36c25c.avif" alt="Ink bamboo"/>
-          <div class="contact-card"><div class="signature">Siddhant</div><h2>LET'S WORK TOGETHER</h2><form><div><input name="name" required placeholder="Your name"/><input name="email" required type="email" placeholder="Email"/></div><select required><option value="">What do you need?</option><option>Website design and build</option><option>Product design</option><option>Framer development</option></select><select required><option value="">Budget</option><option>Under ₹1 lakh</option><option>₹1–3 lakh</option><option>₹3 lakh+</option></select><input placeholder="Current site URL (if updating or redesigning)"/><button>SEND IT</button><p class="form-success" role="status"></p></form><h3>Designs it, then builds it.<br/>Nothing lost in handoff.</h3><nav><a href="https://linkedin.com/in/siddhantbaghel/">LinkedIn</a><a href="https://x.com/">Twitter (X)</a><a href="https://framer.com/">Framer</a><a href="mailto:siddhantbaghel151@gmail.com">Email</a></nav></div>
-          <small>Crafted with ♥<br/>by Siddhant Baghel</small>
-        </section>
-      </main>
-      <div class="opening-scroll" aria-hidden="true"><div class="opening-half opening-half--left"></div><div class="opening-half opening-half--right"></div><span>Scroll down →</span></div>
-    </div>
-  </div>
-
-  <main class="mobile-site">
-    <header><span>PRODUCT DESIGNER · OFFICIAL FRAMER EXPERT</span><h1>Siddhant Baghel</h1><p>I design, animate and code websites in Framer. Based in Delhi NCR, India, and open to remote roles and roles in Delhi NCR.</p><nav><a href="#mobile-work">Résumé (PDF) →</a><a href="mailto:siddhantbaghel151@gmail.com">Email me →</a><a href="https://linkedin.com/in/siddhantbaghel/">LinkedIn →</a></nav></header>
-    <section id="mobile-work"><p>01 / CASE STUDIES</p>${projects.map(p=>`<a class="mobile-project" href="https://siddhantbaghel.com/case-studies"><img src="${A+p[3]}" alt=""/><span><b>${p[0]}</b><h2>${p[1]}</h2><em>${p[2]}</em></span></a>`).join('')}<a class="mobile-all" href="https://siddhantbaghel.com/case-studies">All case studies →</a></section>
-    <section><p>02 / EXPERIENCE</p><article>Motion Labs, Dubai.<br/><b>Product Designer (founding)</b>, April 2026 to now.</article><article>RavenEdge, New Delhi.<br/><b>Lead Product Design</b>, October 2025 to April 2026.</article></section>
-    <section><p>03 / TOOLS AND SKILLS</p><div class="mobile-tags">${[...tools,...skills].map(x=>`<span>${x}</span>`).join('')}</div></section>
-    <section><p>04 / MORE</p><a href="https://siddhantbaghel.com/explore">Side projects, freebies and graphics →</a><a href="#about">About me →</a><a href="#contact">Book a call →</a></section>
-    <footer>This is the short version for phones. The full portfolio, with the sideways scroll and the ink details, is made for a laptop.<b>CRAFTED BY SIDDHANT BAGHEL</b></footer>
-  </main>
-`;
-
-const stage=document.querySelector('.handscroll-viewport');
-const track=document.querySelector('.horizontal-track');
-const opening=document.querySelector('.opening-scroll');
-let target=0,current=0;
-const maxX=()=>Math.max(0,track.scrollWidth-innerWidth);
-function update(){
-  const maxScroll=document.documentElement.scrollHeight-innerHeight;
-  const raw=maxScroll?scrollY/maxScroll:0;
-  target=Math.max(0,Math.min(1,(raw-.018)/.982));
-  current+=(target-current)*.085;
-  track.style.transform=`translate3d(${-maxX()*current}px,0,0)`;
-  const reveal=Math.max(0,Math.min(1,raw/.035));
-  opening.style.setProperty('--open',reveal);
-  opening.style.pointerEvents=reveal>.98?'none':'auto';
-  document.querySelectorAll('[data-panel]').forEach(p=>{const r=p.getBoundingClientRect();p.classList.toggle('is-active',r.left<innerWidth*.75&&r.right>innerWidth*.25)});
-  requestAnimationFrame(update);
-}
-if(stage)requestAnimationFrame(update);
-
-const words=['storyteller','terrible cook','Framer cook','adventurer'];let wi=0;
-setInterval(()=>{const el=document.querySelector('.changing-word');if(!el)return;el.classList.add('fade');setTimeout(()=>{wi=(wi+1)%words.length;el.textContent=words[wi];el.classList.remove('fade')},240)},2600);
-
-const cursor=document.querySelector('.cursor-ink');
-addEventListener('pointermove',e=>{cursor.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;const x=(e.clientX/innerWidth-.5)*10,y=(e.clientY/innerHeight-.5)*7;document.querySelector('.hero-character')?.style.setProperty('transform',`translate(${x}px,${y}px) rotate(${x*.08}deg)`)});
-document.querySelectorAll('a,button,input,select').forEach(el=>{el.addEventListener('pointerenter',()=>cursor.classList.add('hover'));el.addEventListener('pointerleave',()=>cursor.classList.remove('hover'))});
-
-const canvas=document.querySelector('.explore-ring canvas');
-if(canvas){const ctx=canvas.getContext('2d');let drawing=false,last=null,length=0;const pos=e=>{const r=canvas.getBoundingClientRect();return[(e.clientX-r.left)*canvas.width/r.width,(e.clientY-r.top)*canvas.height/r.height]};canvas.addEventListener('pointerdown',e=>{drawing=true;length=0;last=pos(e);ctx.clearRect(0,0,360,360);ctx.strokeStyle='#8f2f27';ctx.lineWidth=6;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(...last);canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(!drawing)return;const p=pos(e);length+=Math.hypot(p[0]-last[0],p[1]-last[1]);ctx.lineTo(...p);ctx.stroke();last=p});canvas.addEventListener('pointerup',()=>{drawing=false;if(length>250){document.querySelector('.explore-ring').classList.add('complete');setTimeout(()=>location.href='https://siddhantbaghel.com/explore',700)}})}
-
-document.querySelectorAll('form').forEach(form=>form.addEventListener('submit',e=>{e.preventDefault();form.querySelector('.form-success').textContent='Thank you — your message is ready. I’ll be in touch.';form.reset()}));
-
-document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');const section=document.querySelector(id);if(!section||innerWidth<760)return;e.preventDefault();const left=section.offsetLeft;const ratio=left/maxX();scrollTo({top:(.018+ratio*.982)*(document.documentElement.scrollHeight-innerHeight),behavior:'smooth'})}));
+const track=document.querySelector('.horizontal-track'),opening=document.querySelector('.opening-scroll'),progress=document.querySelector('.section-progress span');let target=0,current=0;const maxX=()=>Math.max(0,track.scrollWidth-innerWidth);
+function update(){const maxScroll=document.documentElement.scrollHeight-innerHeight,raw=maxScroll?scrollY/maxScroll:0;target=Math.max(0,Math.min(1,(raw-.01)/.99));current+=(target-current)*.1;track.style.transform=`translate3d(${-maxX()*current}px,0,0)`;const reveal=Math.max(0,Math.min(1,raw/.025));opening.style.setProperty('--open',reveal);opening.style.pointerEvents=reveal>.98?'none':'auto';progress.style.setProperty('--progress',`${current*360}deg`);document.querySelectorAll('[data-panel]').forEach(p=>{const r=p.getBoundingClientRect();p.classList.toggle('is-active',r.left<innerWidth*.82&&r.right>innerWidth*.18)});requestAnimationFrame(update)}if(track)requestAnimationFrame(update);
+const words=['storyteller','terrible cook','Framer nerd','adventurer'];let wi=0;setInterval(()=>{const el=document.querySelector('.changing-word');if(!el)return;el.classList.add('fade');setTimeout(()=>{wi=(wi+1)%words.length;el.textContent=words[wi];el.classList.remove('fade')},220)},2400);
+const cursor=document.querySelector('.cursor-ink');addEventListener('pointermove',e=>{cursor.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;const x=(e.clientX/innerWidth-.5)*9,y=(e.clientY/innerHeight-.5)*6;document.querySelector('.hero-character')?.style.setProperty('transform',`translate(${x}px,${y}px) rotate(${x*.07}deg)`)});document.querySelectorAll('a,button,input,select,.explore-ring').forEach(el=>{el.addEventListener('pointerenter',()=>cursor.classList.add('hover'));el.addEventListener('pointerleave',()=>cursor.classList.remove('hover'))});
+const canvas=document.querySelector('.explore-ring canvas');if(canvas){const ctx=canvas.getContext('2d');let drawing=false,last,length=0;const pos=e=>{const r=canvas.getBoundingClientRect();return[(e.clientX-r.left)*canvas.width/r.width,(e.clientY-r.top)*canvas.height/r.height]};canvas.addEventListener('pointerdown',e=>{drawing=true;length=0;last=pos(e);ctx.clearRect(0,0,360,360);ctx.strokeStyle='#8f2f27';ctx.lineWidth=6;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(...last);canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(!drawing)return;const p=pos(e);length+=Math.hypot(p[0]-last[0],p[1]-last[1]);ctx.lineTo(...p);ctx.stroke();last=p});canvas.addEventListener('pointerup',()=>{drawing=false;if(length>250){document.querySelector('.explore-ring').classList.add('complete');setTimeout(()=>location.href='https://siddhantbaghel.com/explore',650)}})}
+document.querySelectorAll('form').forEach(form=>form.addEventListener('submit',e=>{e.preventDefault();const status=form.querySelector('.form-success');status.textContent=form.checkValidity()?'Thank you — your message is ready. I’ll be in touch.':'Please complete the required fields.';if(form.checkValidity())form.reset()}));
+const reasons=['Built this portfolio in 7 days.','Designs it, then builds it. Nothing lost in handoff.','Official Framer expert with product thinking.'];let reasonIndex=0;document.querySelectorAll('.reason-carousel button').forEach(button=>button.addEventListener('click',()=>{reasonIndex=(reasonIndex+Number(button.dataset.step)+reasons.length)%reasons.length;document.querySelector('.reason-carousel p').textContent=reasons[reasonIndex]}));
+const modal=document.querySelector('.resume-modal');document.querySelectorAll('.resume-trigger').forEach(button=>button.addEventListener('click',()=>modal.showModal()));document.querySelector('.resume-close').addEventListener('click',()=>modal.close());
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const section=document.querySelector(a.getAttribute('href'));if(!section||innerWidth<760)return;e.preventDefault();const ratio=section.offsetLeft/maxX();scrollTo({top:(.01+ratio*.99)*(document.documentElement.scrollHeight-innerHeight),behavior:'smooth'})}));
