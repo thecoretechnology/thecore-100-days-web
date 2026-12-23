@@ -1,6 +1,6 @@
 import './styles.css';
 
-const A=import.meta.env.BASE_URL;
+const A=import.meta.env.BASE_URL+'assets/';
 const caseStudies=[
   ['PRODUCT','Motion Labs','The website, client portal and AI ad system for an AI-native video agency in Dubai, designed and built solo.','98eb9a7efb508455.avif','motion-labs'],
   ['PRODUCT','Raven Edge','The website for a full-stack product agency, and the first site I built entirely from my own components: WebGL, Rive and full light and dark themes.','7f390069442f001f.avif','raven-edge'],
