@@ -46,7 +46,7 @@
     const sku = $('.specs');
     if (sku) sku.innerHTML = `<span>SKU: ${currentProduct.sku}</span><span>Category: ${currentProduct.category}</span>`;
     renderGrid('[data-products="related"]', toys.filter(p => p.slug !== currentProduct.slug && p.category === currentProduct.category).slice(0, 4));
-    document.title = `${currentProduct.name} — ToyStore`;
+      document.title = `${currentProduct.name} — HK Toys`;
   } else if (detail) {
     detail.innerHTML = '<div class="page-content"><h1>Product not found</h1><p><a class="btn" href="catalog/">Return to Catalog</a></p></div>';
   }
